@@ -17,23 +17,23 @@
     <WireMockFloor>2.31.0</WireMockFloor>
 
     <!-- renovate: depName=xunit.v3 -->
-    <XunitLatest>4.0.2</XunitLatest>
+    <XunitLatest>4.0.4</XunitLatest>
     <!-- renovate: depName=NUnit -->
     <NUnitLatest>5.0.0</NUnitLatest>
     <!-- renovate: depName=MSTest -->
-    <MSTestLatest>4.5.1</MSTestLatest>
+    <MSTestLatest>4.5.3</MSTestLatest>
     <!-- renovate: depName=TUnit -->
-    <TUnitLatest>1.75.0</TUnitLatest>
+    <TUnitLatest>1.95.8</TUnitLatest>
     <!-- renovate: depName=NodaTime -->
-    <NodaTimeLatest>3.3.5</NodaTimeLatest>
+    <NodaTimeLatest>3.3.7</NodaTimeLatest>
     <!-- renovate: depName=Microsoft.Extensions.DependencyInjection -->
-    <DependencyInjectionLatest>10.0.13</DependencyInjectionLatest>
+    <DependencyInjectionLatest>10.0.16</DependencyInjectionLatest>
     <!-- renovate: depName=Microsoft.EntityFrameworkCore.Sqlite -->
-    <EfCore10Latest>10.0.12</EfCore10Latest>
+    <EfCore10Latest>10.0.16</EfCore10Latest>
     <!-- renovate: depName=Microsoft.EntityFrameworkCore.Sqlite -->
-    <EfCore11Latest>11.0.0</EfCore11Latest>
+    <EfCore11Latest>11.0.1</EfCore11Latest>
     <!-- renovate: depName=WireMock.Net.Minimal -->
-    <WireMockLatest>2.31.0</WireMockLatest>
+    <WireMockLatest>2.37.0</WireMockLatest>
 
     <!-- The versions the test projects of the integration packages run against. -->
     <XunitTestVersion>$(XunitLatest)</XunitTestVersion>
@@ -66,12 +66,12 @@
     <PackageVersion Include="Bogus" Version="35.6.5" />
     <PackageVersion Include="Faker.Net" Version="2.0.163" />
     <PackageVersion Include="NBuilder" Version="6.1.0" />
-    <PackageVersion Include="Microsoft.CodeAnalysis.Analyzers" Version="5.12.0" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.Analyzers" Version="5.13.0" />
     <PackageVersion Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" Version="5.6.0" />
     <!-- Add-on packages depend on the lowest version that supports every target, so apps can use any newer one. -->
     <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="$(DependencyInjectionFloor)" />
     <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="$(DependencyInjectionTestVersion)" />
-    <PackageVersion Include="Microsoft.Extensions.TimeProvider.Testing" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.TimeProvider.Testing" Version="11.1.0" />
     <PackageVersion Include="NodaTime" Version="$(NodaTimeFloor)" />
     <!-- Phoney.WireMock depends on the builder interfaces only; the tests run the server of the same release. -->
     <PackageVersion Include="WireMock.Net.Shared" Version="$(WireMockFloor)" />
@@ -106,8 +106,8 @@
     <PackageVersion Include="xunit.v3" Version="$(XunitTestVersion)" />
     <PackageVersion Include="xunit.v3.extensibility.core" Version="$(XunitFloor)" />
     <PackageVersion Include="NUnit" Version="$(NUnitFloor)" />
-    <PackageVersion Include="NUnit3TestAdapter" Version="6.3.1" />
-    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageVersion Include="NUnit3TestAdapter" Version="6.4.0" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
     <!-- Coverage for the SonarQube Cloud job; TUnit brings it, the NUnit and xUnit runners need it added. -->
     <PackageVersion Include="Microsoft.Testing.Extensions.CodeCoverage" Version="18.12.0" />
     <PackageVersion Include="MSTest.TestFramework" Version="$(MSTestFloor)" />
