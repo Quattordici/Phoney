@@ -27,7 +27,7 @@
     <!-- renovate: depName=NodaTime -->
     <NodaTimeLatest>3.3.9</NodaTimeLatest>
     <!-- renovate: depName=Microsoft.Extensions.DependencyInjection -->
-    <DependencyInjectionLatest>10.0.16</DependencyInjectionLatest>
+    <DependencyInjectionLatest>11.0.1</DependencyInjectionLatest>
     <!-- renovate: depName=Microsoft.EntityFrameworkCore.Sqlite -->
     <EfCore10Latest>10.0.16</EfCore10Latest>
     <!-- renovate: depName=Microsoft.EntityFrameworkCore.Sqlite -->
