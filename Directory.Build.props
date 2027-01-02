@@ -9,6 +9,8 @@
     <AnalysisLevel>latest</AnalysisLevel>
     <Deterministic>true</Deterministic>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <!-- Restore writes packages.lock.json next to each project; commit it. CI restores in locked mode (below), so it fails when a dependency drifts from what was reviewed. -->
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
     <IsPackable>false</IsPackable>
 
     <Authors>Mattias Sundström</Authors>
@@ -50,5 +52,22 @@
   </PropertyGroup>
   <PropertyGroup Condition="'$(GITHUB_ACTIONS)' == 'true'">
     <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+    <RestoreLockedMode>true</RestoreLockedMode>
+  </PropertyGroup>
+  <!--
+    No lock files for tests: they target the newest .NET locally and every supported one in CI (PhoneyTestTargetFrameworks), and -p:TestAgainstFloors=true
+    swaps the test frameworks for their floors, so no single lock file describes them. Everything that ships, and the tools, benchmarks and samples, is locked.
+  -->
+  <PropertyGroup Condition="$([MSBuild]::MakeRelative('$(MSBuildThisFileDirectory)', '$(MSBuildProjectDirectory)').StartsWith('tests'))">
+    <RestorePackagesWithLockFile>false</RestorePackagesWithLockFile>
+    <RestoreLockedMode>false</RestoreLockedMode>
+  </PropertyGroup>
+  <!--
+    Two restores differ from the reviewed graph on purpose: the floors run (-p:TestAgainstFloors=true moves versions src/ also sees transitively) and the
+    ReadyToRun pack (-p:PackReadyToRun=true adds runtime identifiers). They write their lock file under obj/ instead, so the committed ones stay as reviewed.
+  -->
+  <PropertyGroup Condition="'$(TestAgainstFloors)' == 'true' Or '$(PackReadyToRun)' == 'true'">
+    <RestoreLockedMode>false</RestoreLockedMode>
+    <NuGetLockFilePath>$(MSBuildProjectDirectory)/obj/packages.variant.lock.json</NuGetLockFilePath>
   </PropertyGroup>
 </Project>
