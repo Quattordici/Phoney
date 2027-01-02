@@ -23,6 +23,7 @@ dotnet test --project tests/Phoney.NodaTime.Tests                               
 dotnet test --project tests/Phoney.Xunit.Tests -p:TestAgainstFloors=true                                                     # an add-on against its dependency floor
 dotnet publish tests/Phoney.AotSmoke -c Release -p:TreatWarningsAsErrors=true && artifacts/aot/Phoney.AotSmoke   # Native AOT: trim/AOT warnings must stay at zero
 dotnet run -c Release --project benchmarks/Phoney.Benchmarks -- --filter '*'
+dotnet restore                           # after changing a PackageVersion: commit the packages.lock.json files it updates (CI restores in locked mode)
 ```
 
 - The supported .NET versions are named once, `PhoneyTargetFrameworks` in `Directory.Build.props`; projects use it (or `PhoneyTestTargetFrameworks`/`PhoneyAppTargetFramework`) and never name a version themselves, and `TargetFrameworkTests` checks that global.json, the workflows and the README follow it. `.github/workflows/dotnet-support.yml` runs `tools/Phoney.DotNetSupport` weekly and fails when Microsoft's release index says a release should be added or dropped. Tests target only the newest locally; CI (`GITHUB_ACTIONS=true`) tests every target, runs the AOT publish and executes the binary.
@@ -52,7 +53,7 @@ Subsystem notes are path-scoped rules in `.claude/rules/`. They load when you re
 - `lifecycles.md`: lifecycles, stamps, histories and their analyzers.
 - `checks-and-seeds.md`: property checks and shrinking, parameter and stateful checks, `[FakeCheck]`/`[FakeSeed]` in each test framework.
 - `analyzers.md`: PHONEY004–014, analyzer parity with the runtime, code fixes.
-- `packages.md`: the packages, the add-ons and their dependency floors, ReadyToRun packing, Renovate.
+- `packages.md`: the packages, the add-ons and their dependency floors, ReadyToRun packing, Renovate, and the build and release settings (lock files, public API files, MinVer, package validation).
 
 When one of those notes no longer matches the code, fix the note in the same change.
 
