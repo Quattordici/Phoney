@@ -1222,7 +1222,7 @@ var subscriptions = Fake.Many<Subscription>(10); // Instant CreatedAt, LocalDate
 ```
 <!-- end snippet -->
 
-`Instant`, `OffsetDateTime`, `ZonedDateTime`, `LocalDateTime`, `LocalDate`, `LocalTime` and `Duration` members are generated like their built-in counterparts, so `CreatedAt`, `ExpiresAt`, `BirthDate` and `Age` agree, with reflection and with source-generated models. See the [package README](src/Phoney.NodaTime/README.md).
+`Instant`, `OffsetDateTime`, `ZonedDateTime`, `LocalDateTime`, `LocalDate`, `LocalTime` and `Duration` members are generated like their built-in counterparts, so `CreatedAt`, `ExpiresAt`, `BirthDate` and `Age` agree, with reflection and with source-generated models. See the [package README](https://github.com/Quattordici/Phoney/blob/main/src/Phoney.NodaTime/README.md).
 
 ## WireMock.Net mocks
 
@@ -1240,7 +1240,7 @@ server.Given(Request.Create().WithPath("/customers").UsingGet())
 ```
 <!-- end snippet -->
 
-Nothing is stored: each body is `GenerateFor` of the request's key (the path and query by default, or your own, such as the id), so your assertions can compute the expected object. Rules and seeds apply, and a `JsonTypeInfo<T>` overload keeps it reflection free. See the [package README](src/Phoney.WireMock/README.md).
+Nothing is stored: each body is `GenerateFor` of the request's key (the path and query by default, or your own, such as the id), so your assertions can compute the expected object. Rules and seeds apply, and a `JsonTypeInfo<T>` overload keeps it reflection free. See the [package README](https://github.com/Quattordici/Phoney/blob/main/src/Phoney.WireMock/README.md).
 
 ## Performance
 
@@ -1350,7 +1350,7 @@ dotnet run --project tools/Phoney.DataCompiler
 dotnet test
 ```
 
-## Building
+## Building and contributing
 
 ```bash
 dotnet build
@@ -1358,6 +1358,8 @@ dotnet test
 dotnet publish tests/Phoney.AotSmoke -c Release   # Native AOT smoke test
 ```
 
+Issues and pull requests are welcome; [CONTRIBUTING.md](https://github.com/Quattordici/Phoney/blob/main/CONTRIBUTING.md) explains how to propose a change and what CI checks, and [SECURITY.md](https://github.com/Quattordici/Phoney/blob/main/SECURITY.md) how to report a vulnerability.
+
 ## License
 
-MIT. Locale data and parts of the generation logic come from [faker.js](https://github.com/faker-js/faker) (MIT); see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+[MIT](https://github.com/Quattordici/Phoney/blob/main/LICENSE). Locale data and parts of the generation logic come from [faker.js](https://github.com/faker-js/faker) (MIT); see [THIRD-PARTY-NOTICES.md](https://github.com/Quattordici/Phoney/blob/main/THIRD-PARTY-NOTICES.md).

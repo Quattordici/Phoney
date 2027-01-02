@@ -1,5 +1,33 @@
+# Normalise line endings: text is stored with LF and checked out with the platform's line endings,
+# so Windows and macOS contributors don't produce whole-file diffs.
 * text=auto
-*.br binary
+
+# Files that must keep LF everywhere
 *.verified.cs text eol=lf
 data/raw/*.json text eol=lf linguist-generated
+
+# Generated code
 src/Phoney/Data/*.g.cs linguist-generated
+
+# Binary files: never convert line endings or show a text diff
+*.br binary
+*.gz binary
+*.zip binary
+*.nupkg binary
+*.snupkg binary
+*.dll binary
+*.exe binary
+*.pdb binary
+*.snk binary
+*.pfx binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.pdf binary
