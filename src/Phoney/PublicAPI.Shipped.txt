@@ -1,0 +1,1649 @@
+#nullable enable
+abstract Phoney.Data.Entry.Kind.get -> Phoney.Data.EntryKind
+abstract Phoney.Generation.FakeModel<T>.Create(Phoney.Generation.FakeScope! scope) -> T
+abstract Phoney.Generation.FakeModel<T>.Fallback(int member) -> System.Func<Phoney.Generation.FakeScope!, object?>!
+abstract Phoney.Generation.FakeModel<T>.Get(T instance, int member) -> object?
+abstract Phoney.Generation.FakeModel<T>.IsUnset(T instance, int member) -> bool
+abstract Phoney.Generation.FakeModel<T>.Members.get -> System.Collections.Generic.IReadOnlyList<Phoney.Generation.FakeMember!>!
+abstract Phoney.Generation.FakeModel<T>.Set(T instance, int member, object? value) -> T
+abstract Phoney.NationalIdScheme.Generate(Phoney.SeededRandom! random, Phoney.NationalIdRequest request) -> string!
+abstract Phoney.NationalIdScheme.IsValid(string! value) -> bool
+const Phoney.FakeSeed.EnvironmentVariable = "PHONEY_SEED" -> string!
+const Phoney.Generation.FakeCheckOptions.ReplayHint = "[FakeCheck(Seed = {0})]" -> string!
+const Phoney.LifecycleBuilder<T, TState>.DefaultMaxTransitions = 16 -> int
+const Phoney.Locales.Default = "en" -> string!
+const Phoney.Locales.FakerVersion = "10.6.0" -> string!
+const Phoney.Modules.ImageSources.DefaultAvatar = "https://cdn.jsdelivr.net/gh/faker-js/assets-person-portrait/{sex}/{size}/{index}.jpg" -> string!
+const Phoney.Modules.ImageSources.DefaultPhoto = "https://picsum.photos/seed/{seed}/{width}/{height}" -> string!
+override Phoney.ConstraintCase<T>.Equals(object? obj) -> bool
+override Phoney.ConstraintCase<T>.GetHashCode() -> int
+override Phoney.ConstraintCase<T>.ToString() -> string!
+override Phoney.Data.IntsEntry.Kind.get -> Phoney.Data.EntryKind
+override Phoney.Data.RecordsEntry.Kind.get -> Phoney.Data.EntryKind
+override Phoney.Data.StringsEntry.Kind.get -> Phoney.Data.EntryKind
+override Phoney.Data.UnavailableEntry.Kind.get -> Phoney.Data.EntryKind
+override Phoney.Data.WeightedEntry.Kind.get -> Phoney.Data.EntryKind
+override Phoney.Generation.FakeArgument.Equals(object? obj) -> bool
+override Phoney.Generation.FakeArgument.GetHashCode() -> int
+override Phoney.Generation.FakeArgument.ToString() -> string!
+override Phoney.Generation.FakeMember.ToString() -> string!
+override Phoney.LocaleInfo.Equals(object? obj) -> bool
+override Phoney.LocaleInfo.GetHashCode() -> int
+override Phoney.LocaleInfo.ToString() -> string!
+override Phoney.Modules.AddressProfile.Equals(object? obj) -> bool
+override Phoney.Modules.AddressProfile.GetHashCode() -> int
+override Phoney.Modules.AddressProfile.ToString() -> string!
+override Phoney.Modules.Airline.GetHashCode() -> int
+override Phoney.Modules.Airplane.GetHashCode() -> int
+override Phoney.Modules.Airport.GetHashCode() -> int
+override Phoney.Modules.ChemicalElement.GetHashCode() -> int
+override Phoney.Modules.CmykColor.GetHashCode() -> int
+override Phoney.Modules.Currency.GetHashCode() -> int
+override Phoney.Modules.HslColor.GetHashCode() -> int
+override Phoney.Modules.HwbColor.GetHashCode() -> int
+override Phoney.Modules.LabColor.GetHashCode() -> int
+override Phoney.Modules.Language.GetHashCode() -> int
+override Phoney.Modules.LchColor.GetHashCode() -> int
+override Phoney.Modules.PersonProfile.Equals(object? obj) -> bool
+override Phoney.Modules.PersonProfile.GetHashCode() -> int
+override Phoney.Modules.PersonProfile.ToString() -> string!
+override Phoney.Modules.RgbColor.GetHashCode() -> int
+override Phoney.Modules.Unit.GetHashCode() -> int
+override Phoney.NationalIdRequest.GetHashCode() -> int
+override Phoney.StepRun<TState>.ToString() -> string!
+override Phoney.SubsetSize.GetHashCode() -> int
+override Phoney.TakenStep.GetHashCode() -> int
+override Phoney.TakenStep.ToString() -> string!
+override Phoney.Transition.ToString() -> string!
+override Phoney.Transition<TState>.Equals(object? obj) -> bool
+override Phoney.Transition<TState>.GetHashCode() -> int
+override Phoney.Transition<TState>.ToString() -> string!
+Phoney.ConstraintCase<T>
+Phoney.ConstraintCase<T>.<Clone>$() -> Phoney.ConstraintCase<T>!
+Phoney.ConstraintCase<T>.ConstraintCase(string! Member, string! Description, T Value) -> void
+Phoney.ConstraintCase<T>.Deconstruct(out string! Member, out string! Description, out T Value) -> void
+Phoney.ConstraintCase<T>.Description.get -> string!
+Phoney.ConstraintCase<T>.Description.init -> void
+Phoney.ConstraintCase<T>.Equals(Phoney.ConstraintCase<T>? other) -> bool
+Phoney.ConstraintCase<T>.Member.get -> string!
+Phoney.ConstraintCase<T>.Member.init -> void
+Phoney.ConstraintCase<T>.Value.get -> T
+Phoney.ConstraintCase<T>.Value.init -> void
+Phoney.Data.Entry
+Phoney.Data.EntryKind
+Phoney.Data.EntryKind.Ints = 3 -> Phoney.Data.EntryKind
+Phoney.Data.EntryKind.Records = 4 -> Phoney.Data.EntryKind
+Phoney.Data.EntryKind.Strings = 1 -> Phoney.Data.EntryKind
+Phoney.Data.EntryKind.Unavailable = 0 -> Phoney.Data.EntryKind
+Phoney.Data.EntryKind.Weighted = 2 -> Phoney.Data.EntryKind
+Phoney.Data.IntsEntry
+Phoney.Data.IntsEntry.Values.get -> System.Collections.Generic.IReadOnlyList<int>!
+Phoney.Data.LocaleData
+Phoney.Data.LocaleData.Get(string! path) -> Phoney.Data.Entry?
+Phoney.Data.LocaleData.Has(string! path) -> bool
+Phoney.Data.LocaleData.Info.get -> Phoney.LocaleInfo!
+Phoney.Data.RecordsEntry
+Phoney.Data.RecordsEntry.Count.get -> int
+Phoney.Data.RecordsEntry.FieldIndex(string! field) -> int
+Phoney.Data.RecordsEntry.Fields.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Phoney.Data.RecordsEntry.Get(int row, int field) -> string?
+Phoney.Data.RecordsEntry.Get(int row, string! field) -> string?
+Phoney.Data.StringsEntry
+Phoney.Data.StringsEntry.HasTemplates.get -> bool
+Phoney.Data.StringsEntry.Values.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Phoney.Data.UnavailableEntry
+Phoney.Data.WeightedEntry
+Phoney.Data.WeightedEntry.Weights.get -> System.Collections.Generic.IReadOnlyList<int>!
+Phoney.DataExport
+Phoney.DataFeed
+Phoney.DataFeed.Columns.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Phoney.DataFeed.Count.get -> int
+Phoney.Fake
+Phoney.FakeCheckException
+Phoney.FakeCheckException.Index.get -> int
+Phoney.FakeCheckException.Seed.get -> long
+Phoney.FakeCheckException.ShrinkSteps.get -> int
+Phoney.FakeCheckException.Tested.get -> int
+Phoney.FakeCheckException<T>
+Phoney.FakeCheckException<T>.Counterexample.get -> T
+Phoney.FakeCheckException<T>.Original.get -> T
+Phoney.FakePath
+Phoney.Faker
+Phoney.Faker.Airline.get -> Phoney.Modules.AirlineModule!
+Phoney.Faker.Animal.get -> Phoney.Modules.AnimalModule!
+Phoney.Faker.Book.get -> Phoney.Modules.BookModule!
+Phoney.Faker.Color.get -> Phoney.Modules.ColorModule!
+Phoney.Faker.Commerce.get -> Phoney.Modules.CommerceModule!
+Phoney.Faker.Company.get -> Phoney.Modules.CompanyModule!
+Phoney.Faker.Data.get -> Phoney.Data.LocaleData!
+Phoney.Faker.Database.get -> Phoney.Modules.DatabaseModule!
+Phoney.Faker.Date.get -> Phoney.Modules.DateModule!
+Phoney.Faker.Faker(Phoney.Data.LocaleData! data, Phoney.SeededRandom! random) -> void
+Phoney.Faker.Faker(string! locale = "en", long? seed = null) -> void
+Phoney.Faker.Faker(System.Globalization.CultureInfo! culture, long? seed = null) -> void
+Phoney.Faker.Finance.get -> Phoney.Modules.FinanceModule!
+Phoney.Faker.Food.get -> Phoney.Modules.FoodModule!
+Phoney.Faker.Fork(long index) -> Phoney.Faker!
+Phoney.Faker.Git.get -> Phoney.Modules.GitModule!
+Phoney.Faker.Hacker.get -> Phoney.Modules.HackerModule!
+Phoney.Faker.Helpers.get -> Phoney.Modules.HelpersModule!
+Phoney.Faker.Image.get -> Phoney.Modules.ImageModule!
+Phoney.Faker.Internet.get -> Phoney.Modules.InternetModule!
+Phoney.Faker.Keyed(string! key) -> Phoney.Faker!
+Phoney.Faker.Locale.get -> string!
+Phoney.Faker.Location.get -> Phoney.Modules.LocationModule!
+Phoney.Faker.Lorem.get -> Phoney.Modules.LoremModule!
+Phoney.Faker.Music.get -> Phoney.Modules.MusicModule!
+Phoney.Faker.NationalId.get -> Phoney.Modules.NationalIdModule!
+Phoney.Faker.Number.get -> Phoney.Modules.NumberModule!
+Phoney.Faker.Parse(string! template) -> string!
+Phoney.Faker.Person.get -> Phoney.Modules.PersonModule!
+Phoney.Faker.Phone.get -> Phoney.Modules.PhoneModule!
+Phoney.Faker.Pick(string! path) -> string!
+Phoney.Faker.Random.get -> Phoney.SeededRandom!
+Phoney.Faker.ReferenceDate.get -> System.DateTimeOffset
+Phoney.Faker.ReferenceDate.set -> void
+Phoney.Faker.Science.get -> Phoney.Modules.ScienceModule!
+Phoney.Faker.Seed(long seed) -> Phoney.Faker!
+Phoney.Faker.String.get -> Phoney.Modules.StringModule!
+Phoney.Faker.System.get -> Phoney.Modules.SystemModule!
+Phoney.Faker.TimeProvider.get -> System.TimeProvider?
+Phoney.Faker.TimeProvider.set -> void
+Phoney.Faker.TryPick(string! path) -> string?
+Phoney.Faker.Vehicle.get -> Phoney.Modules.VehicleModule!
+Phoney.Faker.Word.get -> Phoney.Modules.WordModule!
+Phoney.FakeSeed
+Phoney.FakeSeedRun
+Phoney.FakeSeedRun.Dispose() -> void
+Phoney.FakeSeedRun.End(bool failed, System.Action<string!>! report) -> void
+Phoney.FakeSeedRun.Failed(System.Action<string!>! report) -> void
+Phoney.FakeSeedRun.Seed.get -> long
+Phoney.FeedOrder
+Phoney.FeedOrder.InOrder = 0 -> Phoney.FeedOrder
+Phoney.FeedOrder.Random = 1 -> Phoney.FeedOrder
+Phoney.Generation.ArgumentGenerator
+Phoney.Generation.ArgumentGenerator.ArgumentGenerator(System.Collections.Generic.IEnumerable<Phoney.Generation.FakeArgument!>! arguments) -> void
+Phoney.Generation.ArgumentGenerator.Arguments.get -> System.Collections.Generic.IReadOnlyList<Phoney.Generation.FakeArgument!>!
+Phoney.Generation.ArgumentGenerator.Check(System.Action<object?[]!>! property, int count = 100, int maxShrinks = 1000) -> void
+Phoney.Generation.ArgumentGenerator.Check(System.Func<object?[]!, bool>! property, int count = 100, int maxShrinks = 1000) -> void
+Phoney.Generation.ArgumentGenerator.CheckAsync(System.Func<object?[]!, System.Threading.Tasks.Task!>! property, int count = 100, int maxShrinks = 1000, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Phoney.Generation.ArgumentGenerator.CollectionSize(int min, int max) -> Phoney.Generation.ArgumentGenerator!
+Phoney.Generation.ArgumentGenerator.Generate() -> object?[]!
+Phoney.Generation.ArgumentGenerator.Generate(int count) -> System.Collections.Generic.List<object?[]!>!
+Phoney.Generation.ArgumentGenerator.Locale(string! locale) -> Phoney.Generation.ArgumentGenerator!
+Phoney.Generation.ArgumentGenerator.NullProbability(double probability) -> Phoney.Generation.ArgumentGenerator!
+Phoney.Generation.ArgumentGenerator.ReferenceDate(System.DateTimeOffset referenceDate) -> Phoney.Generation.ArgumentGenerator!
+Phoney.Generation.ArgumentGenerator.ReplayHint(string! format) -> Phoney.Generation.ArgumentGenerator!
+Phoney.Generation.ArgumentGenerator.Row(long index) -> object?[]!
+Phoney.Generation.ArgumentGenerator.Seed(long seed) -> Phoney.Generation.ArgumentGenerator!
+Phoney.Generation.ArgumentGenerator.TimeProvider(System.TimeProvider! timeProvider) -> Phoney.Generation.ArgumentGenerator!
+Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.AccountNumber = 54 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.Age = 71 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.Avatar = 44 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.Bic = 51 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.Bio = 10 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.BirthDate = 78 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.City = 18 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.Color = 46 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.CompanyId = 83 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.CompanyName = 28 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.Country = 22 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.CountryCode = 23 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.County = 21 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.CreditCardNumber = 52 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.CurrencyCode = 49 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.Cvv = 53 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.Department = 29 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.Description = 33 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.DisplayName = 12 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.DomainName = 38 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.Email = 13 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.Emoji = 48 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.FileExtension = 68 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.FileName = 65 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.FilePath = 66 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.FirstName = 1 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.FullName = 4 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.FutureDate = 81 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.Gender = 7 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.HexColor = 47 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.Iban = 50 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.Id = 69 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.ImageUrl = 45 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.Ip = 39 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.Ipv4 = 40 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.Ipv6 = 41 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.Isbn = 57 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.JobTitle = 9 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.Language = 27 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.LastName = 2 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.Latitude = 24 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.LicensePlate = 61 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.Longitude = 25 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.Mac = 42 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.MiddleName = 3 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.MimeType = 67 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.NationalId = 82 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.None = 0 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.Paragraph = 34 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.Password = 14 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.PastDate = 79 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.Percentage = 76 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.Phone = 15 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.Pin = 56 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.Port = 77 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.Prefix = 5 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.Price = 72 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.ProductDescription = 31 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.ProductName = 30 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.Quantity = 73 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.Rating = 74 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.RecentDate = 80 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.ReferenceId = 70 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.RoutingNumber = 55 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.SecondaryAddress = 17 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.Sex = 8 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.Sku = 59 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.Slug = 36 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.State = 20 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.StreetAddress = 16 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.Suffix = 6 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.TimeZone = 26 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.Title = 32 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.Token = 63 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.Upc = 58 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.Url = 37 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.UserAgent = 43 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.Username = 11 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.Uuid = 62 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.VatNumber = 84 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.Version = 64 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.Vin = 60 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.Word = 35 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.Year = 75 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionKind.ZipCode = 19 -> Phoney.Generation.ConventionKind
+Phoney.Generation.ConventionRules
+Phoney.Generation.ConventionValues
+Phoney.Generation.FakeArgument
+Phoney.Generation.FakeArgument.<Clone>$() -> Phoney.Generation.FakeArgument!
+Phoney.Generation.FakeArgument.Attributes.get -> System.Reflection.ICustomAttributeProvider?
+Phoney.Generation.FakeArgument.Attributes.init -> void
+Phoney.Generation.FakeArgument.Deconstruct(out string! Name, out System.Type! Type, out bool Nullable, out System.Reflection.ICustomAttributeProvider? Attributes) -> void
+Phoney.Generation.FakeArgument.Equals(Phoney.Generation.FakeArgument? other) -> bool
+Phoney.Generation.FakeArgument.FakeArgument(string! Name, System.Type! Type, bool Nullable = false, System.Reflection.ICustomAttributeProvider? Attributes = null) -> void
+Phoney.Generation.FakeArgument.Name.get -> string!
+Phoney.Generation.FakeArgument.Name.init -> void
+Phoney.Generation.FakeArgument.Nullable.get -> bool
+Phoney.Generation.FakeArgument.Nullable.init -> void
+Phoney.Generation.FakeArgument.Type.get -> System.Type!
+Phoney.Generation.FakeArgument.Type.init -> void
+Phoney.Generation.FakeArgumentOptions
+Phoney.Generation.FakeArgumentOptions.Locale.get -> string?
+Phoney.Generation.FakeArgumentOptions.Locale.set -> void
+Phoney.Generation.FakeArgumentOptions.NullProbability.get -> double
+Phoney.Generation.FakeArgumentOptions.NullProbability.set -> void
+Phoney.Generation.FakeArgumentOptions.ReferenceDate.get -> string?
+Phoney.Generation.FakeArgumentOptions.ReferenceDate.set -> void
+Phoney.Generation.FakeCheckOptions
+Phoney.Generation.FakeCheckOptions.Count.get -> int
+Phoney.Generation.FakeCheckOptions.Count.set -> void
+Phoney.Generation.FakeCheckOptions.CreateGenerator(System.Collections.Generic.IReadOnlyList<Phoney.Generation.FakeArgument!>! arguments) -> Phoney.Generation.ArgumentGenerator!
+Phoney.Generation.FakeCheckOptions.FakeCheckOptions() -> void
+Phoney.Generation.FakeCheckOptions.MaxShrinks.get -> int
+Phoney.Generation.FakeCheckOptions.MaxShrinks.set -> void
+Phoney.Generation.FakeCheckOptions.Seed.get -> long?
+Phoney.Generation.FakeCheckOptions.Seed.set -> void
+Phoney.Generation.FakeConventions
+Phoney.Generation.FakeConventions.Add<TValue>(string! memberName, System.Func<Phoney.Faker!, TValue>! factory) -> void
+Phoney.Generation.FakeConventions.Add<TValue>(System.Func<Phoney.Faker!, TValue>! factory) -> void
+Phoney.Generation.FakeConventions.Add<TValue>(System.Func<string!, bool>! nameMatches, System.Func<Phoney.Faker!, TValue>! factory) -> void
+Phoney.Generation.FakeConventions.Clear() -> void
+Phoney.Generation.FakeDataOptions
+Phoney.Generation.FakeDataOptions.Count.get -> int
+Phoney.Generation.FakeDataOptions.Count.set -> void
+Phoney.Generation.FakeDataOptions.CreateGenerator(System.Collections.Generic.IReadOnlyList<Phoney.Generation.FakeArgument!>! arguments, string! testName) -> Phoney.Generation.ArgumentGenerator!
+Phoney.Generation.FakeDataOptions.CreateGenerator(System.Collections.Generic.IReadOnlyList<Phoney.Generation.FakeArgument!>! arguments, string! testName, long? environmentSeed) -> Phoney.Generation.ArgumentGenerator!
+Phoney.Generation.FakeDataOptions.FakeDataOptions() -> void
+Phoney.Generation.FakeDataOptions.Seed.get -> long?
+Phoney.Generation.FakeDataOptions.Seed.set -> void
+Phoney.Generation.FakeDefaults
+Phoney.Generation.FakeDefaults.BackReferences.get -> bool
+Phoney.Generation.FakeDefaults.BackReferences.set -> void
+Phoney.Generation.FakeDefaults.CausalTimelines.get -> bool
+Phoney.Generation.FakeDefaults.CausalTimelines.set -> void
+Phoney.Generation.FakeDefaults.CollectionSize.get -> (int Min, int Max)
+Phoney.Generation.FakeDefaults.CollectionSize.set -> void
+Phoney.Generation.FakeDefaults.MaxDepth.get -> int
+Phoney.Generation.FakeDefaults.MaxDepth.set -> void
+Phoney.Generation.FakeDefaults.NameConventions.get -> bool
+Phoney.Generation.FakeDefaults.NameConventions.set -> void
+Phoney.Generation.FakeDefaults.NullProbability.get -> double
+Phoney.Generation.FakeDefaults.NullProbability.set -> void
+Phoney.Generation.FakeDefaults.ParameterDefaults.get -> bool
+Phoney.Generation.FakeDefaults.ParameterDefaults.set -> void
+Phoney.Generation.FakeDefaults.Reset() -> void
+Phoney.Generation.FakeDefaults.Strict.get -> bool
+Phoney.Generation.FakeDefaults.Strict.set -> void
+Phoney.Generation.FakeDefaults.ValidateObjects.get -> bool
+Phoney.Generation.FakeDefaults.ValidateObjects.set -> void
+Phoney.Generation.FakeForAttribute<T>
+Phoney.Generation.FakeForAttribute<T>.FakeForAttribute() -> void
+Phoney.Generation.FakeForTypeArgumentAttribute
+Phoney.Generation.FakeForTypeArgumentAttribute.FakeForTypeArgumentAttribute() -> void
+Phoney.Generation.FakeGenerators
+Phoney.Generation.FakeGenerators.Add<TBase, TGenerated>(Phoney.ObjectGenerator<TGenerated>! generator) -> void
+Phoney.Generation.FakeGenerators.Add<TNested>(Phoney.ObjectGenerator<TNested>! generator) -> void
+Phoney.Generation.FakeGenerators.Apply<T>(Phoney.ObjectGenerator<T>! generator) -> Phoney.ObjectGenerator<T>!
+Phoney.Generation.FakeGenerators.Clear() -> void
+Phoney.Generation.FakeGenerators.Configure<T>(System.Func<Phoney.ObjectGenerator<T>!, Phoney.ObjectGenerator<T>!>! configure) -> void
+Phoney.Generation.FakeGenerators.Remove<TBase>() -> void
+Phoney.Generation.FakeMember
+Phoney.Generation.FakeMember.Constraints.get -> Phoney.Generation.MemberConstraints?
+Phoney.Generation.FakeMember.Constraints.init -> void
+Phoney.Generation.FakeMember.Convention.get -> Phoney.Generation.ConventionKind
+Phoney.Generation.FakeMember.DefaultValue.get -> object?
+Phoney.Generation.FakeMember.DefaultValue.init -> void
+Phoney.Generation.FakeMember.FakeMember(string! name, System.Type! type, Phoney.Generation.ConventionKind convention) -> void
+Phoney.Generation.FakeMember.FakeMember(string! name, System.Type! type, Phoney.Generation.ConventionKind convention, bool isConstructorParameter, bool isInitOnly, Phoney.Generation.MemberConstraints? constraints, bool? isSettable, bool isNested, bool fillsExisting) -> void
+Phoney.Generation.FakeMember.FillsExisting.get -> bool
+Phoney.Generation.FakeMember.FillsExisting.init -> void
+Phoney.Generation.FakeMember.HasDefaultValue.get -> bool
+Phoney.Generation.FakeMember.HasDefaultValue.init -> void
+Phoney.Generation.FakeMember.IsConstructorParameter.get -> bool
+Phoney.Generation.FakeMember.IsConstructorParameter.init -> void
+Phoney.Generation.FakeMember.IsInitOnly.get -> bool
+Phoney.Generation.FakeMember.IsInitOnly.init -> void
+Phoney.Generation.FakeMember.IsNested.get -> bool
+Phoney.Generation.FakeMember.IsNested.init -> void
+Phoney.Generation.FakeMember.IsScalar.get -> bool
+Phoney.Generation.FakeMember.IsSettable.get -> bool
+Phoney.Generation.FakeMember.IsSettable.init -> void
+Phoney.Generation.FakeMember.Name.get -> string!
+Phoney.Generation.FakeMember.Type.get -> System.Type!
+Phoney.Generation.FakeModel<T>
+Phoney.Generation.FakeModel<T>.FakeModel() -> void
+Phoney.Generation.FakeModel<T>.Type.get -> System.Type!
+Phoney.Generation.FakeScope
+Phoney.Generation.FakeScope.Array2<TElement>(System.Func<Phoney.Generation.FakeScope!, TElement>! element) -> TElement[,]!
+Phoney.Generation.FakeScope.Array<TElement>(System.Func<Phoney.Generation.FakeScope!, TElement>! element, Phoney.Generation.MemberConstraints? constraints = null) -> TElement[]!
+Phoney.Generation.FakeScope.Bytes(int length = 16) -> byte[]!
+Phoney.Generation.FakeScope.Bytes(Phoney.Generation.MemberConstraints? constraints) -> byte[]!
+Phoney.Generation.FakeScope.CollectionCount(Phoney.Generation.MemberConstraints? constraints = null) -> int
+Phoney.Generation.FakeScope.Depth.get -> int
+Phoney.Generation.FakeScope.Dictionary<TKey, TValue>(System.Func<Phoney.Generation.FakeScope!, TKey>! key, System.Func<Phoney.Generation.FakeScope!, TValue>! value, Phoney.Generation.MemberConstraints? constraints = null) -> System.Collections.Generic.Dictionary<TKey, TValue>!
+Phoney.Generation.FakeScope.DictionaryAs<TCollection, TKey, TValue>(System.Func<System.Collections.Generic.Dictionary<TKey, TValue>!, TCollection>! convert, System.Func<Phoney.Generation.FakeScope!, TKey>! key, System.Func<Phoney.Generation.FakeScope!, TValue>! value, Phoney.Generation.MemberConstraints? constraints = null) -> TCollection
+Phoney.Generation.FakeScope.Faker.get -> Phoney.Faker!
+Phoney.Generation.FakeScope.Get<TValue>(int member, System.Func<Phoney.Generation.FakeScope!, TValue>! fallback) -> TValue
+Phoney.Generation.FakeScope.Include(int member) -> bool
+Phoney.Generation.FakeScope.Index.get -> long
+Phoney.Generation.FakeScope.IsNested.get -> bool
+Phoney.Generation.FakeScope.List<TElement>(System.Func<Phoney.Generation.FakeScope!, TElement>! element, Phoney.Generation.MemberConstraints? constraints = null) -> System.Collections.Generic.List<TElement>!
+Phoney.Generation.FakeScope.ListAs<TCollection, TElement>(System.Func<System.Collections.Generic.List<TElement>!, TCollection>! convert, System.Func<Phoney.Generation.FakeScope!, TElement>! element, Phoney.Generation.MemberConstraints? constraints = null) -> TCollection
+Phoney.Generation.FakeScope.MaybeNull() -> bool
+Phoney.Generation.FakeScope.Nested<TValue>() -> TValue?
+Phoney.Generation.FakeScope.Set<TElement>(System.Func<Phoney.Generation.FakeScope!, TElement>! element, Phoney.Generation.MemberConstraints? constraints = null) -> System.Collections.Generic.HashSet<TElement>!
+Phoney.Generation.FakeScope.SetAs<TCollection, TElement>(System.Func<System.Collections.Generic.HashSet<TElement>!, TCollection>! convert, System.Func<Phoney.Generation.FakeScope!, TElement>! element, Phoney.Generation.MemberConstraints? constraints = null) -> TCollection
+Phoney.Generation.FakeSubtypeAttribute<TBase, TSubtype>
+Phoney.Generation.FakeSubtypeAttribute<TBase, TSubtype>.FakeSubtypeAttribute() -> void
+Phoney.Generation.FakeSubtypes
+Phoney.Generation.FakeSubtypes.Add<TBase, T1, T2, T3, T4>() -> void
+Phoney.Generation.FakeSubtypes.Add<TBase, T1, T2, T3>() -> void
+Phoney.Generation.FakeSubtypes.Add<TBase, T1, T2>() -> void
+Phoney.Generation.FakeSubtypes.Add<TBase, T1>() -> void
+Phoney.Generation.FakeSubtypes.Add<TBase>(params System.Type![]! subtypes) -> void
+Phoney.Generation.FakeSubtypes.Clear() -> void
+Phoney.Generation.FakeSubtypes.Remove<TBase>() -> void
+Phoney.Generation.IFakeModel
+Phoney.Generation.IFakeModel.CreateObject(Phoney.Generation.FakeScope! scope) -> object?
+Phoney.Generation.IFakeModel.GetMember(object! instance, int member) -> object?
+Phoney.Generation.IFakeModel.Members.get -> System.Collections.Generic.IReadOnlyList<Phoney.Generation.FakeMember!>!
+Phoney.Generation.IFakeModel.PopulateObject(object! instance, Phoney.Generation.FakeScope! scope, Phoney.PopulateMode mode) -> object!
+Phoney.Generation.IFakeModel.SetMember(object! instance, int member, object? value) -> object!
+Phoney.Generation.IFakeModel.Type.get -> System.Type!
+Phoney.Generation.MemberConstraints
+Phoney.Generation.MemberConstraints.AllowedValues.get -> object?[]?
+Phoney.Generation.MemberConstraints.AllowedValues.init -> void
+Phoney.Generation.MemberConstraints.Base64.get -> bool
+Phoney.Generation.MemberConstraints.Base64.init -> void
+Phoney.Generation.MemberConstraints.Compare.get -> string?
+Phoney.Generation.MemberConstraints.Compare.init -> void
+Phoney.Generation.MemberConstraints.DefinesValue.get -> bool
+Phoney.Generation.MemberConstraints.DeniedValues.get -> object?[]?
+Phoney.Generation.MemberConstraints.DeniedValues.init -> void
+Phoney.Generation.MemberConstraints.EnumType.get -> System.Type?
+Phoney.Generation.MemberConstraints.EnumType.init -> void
+Phoney.Generation.MemberConstraints.FileExtensions.get -> string![]?
+Phoney.Generation.MemberConstraints.FileExtensions.init -> void
+Phoney.Generation.MemberConstraints.Format.get -> Phoney.Generation.ConventionKind?
+Phoney.Generation.MemberConstraints.Format.init -> void
+Phoney.Generation.MemberConstraints.MaxLength.get -> int?
+Phoney.Generation.MemberConstraints.MaxLength.init -> void
+Phoney.Generation.MemberConstraints.MemberConstraints() -> void
+Phoney.Generation.MemberConstraints.MinLength.get -> int?
+Phoney.Generation.MemberConstraints.MinLength.init -> void
+Phoney.Generation.MemberConstraints.Pattern.get -> string?
+Phoney.Generation.MemberConstraints.Pattern.init -> void
+Phoney.Generation.MemberConstraints.RangeMax.get -> string?
+Phoney.Generation.MemberConstraints.RangeMax.init -> void
+Phoney.Generation.MemberConstraints.RangeMaxExclusive.get -> bool
+Phoney.Generation.MemberConstraints.RangeMaxExclusive.init -> void
+Phoney.Generation.MemberConstraints.RangeMin.get -> string?
+Phoney.Generation.MemberConstraints.RangeMin.init -> void
+Phoney.Generation.MemberConstraints.RangeMinExclusive.get -> bool
+Phoney.Generation.MemberConstraints.RangeMinExclusive.init -> void
+Phoney.Generation.MemberConstraints.Required.get -> bool
+Phoney.Generation.MemberConstraints.Required.init -> void
+Phoney.Generation.MemberConstraints.Validators.get -> System.ComponentModel.DataAnnotations.ValidationAttribute![]?
+Phoney.Generation.MemberConstraints.Validators.init -> void
+Phoney.Generation.ModelRegistry
+Phoney.Generation.ScalarAdapters
+Phoney.Generation.TypeCategory
+Phoney.Generation.TypeCategory.BigInteger = 26 -> Phoney.Generation.TypeCategory
+Phoney.Generation.TypeCategory.Bool = 3 -> Phoney.Generation.TypeCategory
+Phoney.Generation.TypeCategory.Byte = 4 -> Phoney.Generation.TypeCategory
+Phoney.Generation.TypeCategory.Char = 2 -> Phoney.Generation.TypeCategory
+Phoney.Generation.TypeCategory.DateOnly = 18 -> Phoney.Generation.TypeCategory
+Phoney.Generation.TypeCategory.DateTime = 16 -> Phoney.Generation.TypeCategory
+Phoney.Generation.TypeCategory.DateTimeOffset = 17 -> Phoney.Generation.TypeCategory
+Phoney.Generation.TypeCategory.Decimal = 14 -> Phoney.Generation.TypeCategory
+Phoney.Generation.TypeCategory.Double = 13 -> Phoney.Generation.TypeCategory
+Phoney.Generation.TypeCategory.Enum = 22 -> Phoney.Generation.TypeCategory
+Phoney.Generation.TypeCategory.Guid = 15 -> Phoney.Generation.TypeCategory
+Phoney.Generation.TypeCategory.Half = 23 -> Phoney.Generation.TypeCategory
+Phoney.Generation.TypeCategory.Int128 = 24 -> Phoney.Generation.TypeCategory
+Phoney.Generation.TypeCategory.Int16 = 6 -> Phoney.Generation.TypeCategory
+Phoney.Generation.TypeCategory.Int32 = 8 -> Phoney.Generation.TypeCategory
+Phoney.Generation.TypeCategory.Int64 = 10 -> Phoney.Generation.TypeCategory
+Phoney.Generation.TypeCategory.IntPtr = 27 -> Phoney.Generation.TypeCategory
+Phoney.Generation.TypeCategory.IPAddress = 30 -> Phoney.Generation.TypeCategory
+Phoney.Generation.TypeCategory.Other = 0 -> Phoney.Generation.TypeCategory
+Phoney.Generation.TypeCategory.Rune = 29 -> Phoney.Generation.TypeCategory
+Phoney.Generation.TypeCategory.SByte = 5 -> Phoney.Generation.TypeCategory
+Phoney.Generation.TypeCategory.Single = 12 -> Phoney.Generation.TypeCategory
+Phoney.Generation.TypeCategory.String = 1 -> Phoney.Generation.TypeCategory
+Phoney.Generation.TypeCategory.TimeOnly = 19 -> Phoney.Generation.TypeCategory
+Phoney.Generation.TypeCategory.TimeSpan = 20 -> Phoney.Generation.TypeCategory
+Phoney.Generation.TypeCategory.UInt128 = 25 -> Phoney.Generation.TypeCategory
+Phoney.Generation.TypeCategory.UInt16 = 7 -> Phoney.Generation.TypeCategory
+Phoney.Generation.TypeCategory.UInt32 = 9 -> Phoney.Generation.TypeCategory
+Phoney.Generation.TypeCategory.UInt64 = 11 -> Phoney.Generation.TypeCategory
+Phoney.Generation.TypeCategory.UIntPtr = 28 -> Phoney.Generation.TypeCategory
+Phoney.Generation.TypeCategory.Uri = 21 -> Phoney.Generation.TypeCategory
+Phoney.Generation.TypeCategory.Version = 31 -> Phoney.Generation.TypeCategory
+Phoney.History<T>
+Phoney.History<T>.Created.get -> System.DateTimeOffset
+Phoney.History<T>.Object.get -> T
+Phoney.History<T>.Of<TState>(System.Linq.Expressions.Expression<System.Func<T, TState>!>! member) -> System.Collections.Generic.IReadOnlyList<Phoney.Transition<TState>!>!
+Phoney.History<T>.Transitions.get -> System.Collections.Generic.IReadOnlyList<Phoney.Transition!>!
+Phoney.IFaker
+Phoney.IFaker.Airline.get -> Phoney.Modules.AirlineModule!
+Phoney.IFaker.Animal.get -> Phoney.Modules.AnimalModule!
+Phoney.IFaker.Book.get -> Phoney.Modules.BookModule!
+Phoney.IFaker.Color.get -> Phoney.Modules.ColorModule!
+Phoney.IFaker.Commerce.get -> Phoney.Modules.CommerceModule!
+Phoney.IFaker.Company.get -> Phoney.Modules.CompanyModule!
+Phoney.IFaker.Data.get -> Phoney.Data.LocaleData!
+Phoney.IFaker.Database.get -> Phoney.Modules.DatabaseModule!
+Phoney.IFaker.Date.get -> Phoney.Modules.DateModule!
+Phoney.IFaker.Finance.get -> Phoney.Modules.FinanceModule!
+Phoney.IFaker.Food.get -> Phoney.Modules.FoodModule!
+Phoney.IFaker.Fork(long index) -> Phoney.IFaker!
+Phoney.IFaker.Git.get -> Phoney.Modules.GitModule!
+Phoney.IFaker.Hacker.get -> Phoney.Modules.HackerModule!
+Phoney.IFaker.Helpers.get -> Phoney.Modules.HelpersModule!
+Phoney.IFaker.Image.get -> Phoney.Modules.ImageModule!
+Phoney.IFaker.Internet.get -> Phoney.Modules.InternetModule!
+Phoney.IFaker.Keyed(string! key) -> Phoney.IFaker!
+Phoney.IFaker.Locale.get -> string!
+Phoney.IFaker.Location.get -> Phoney.Modules.LocationModule!
+Phoney.IFaker.Lorem.get -> Phoney.Modules.LoremModule!
+Phoney.IFaker.Music.get -> Phoney.Modules.MusicModule!
+Phoney.IFaker.NationalId.get -> Phoney.Modules.NationalIdModule!
+Phoney.IFaker.Number.get -> Phoney.Modules.NumberModule!
+Phoney.IFaker.Parse(string! template) -> string!
+Phoney.IFaker.Person.get -> Phoney.Modules.PersonModule!
+Phoney.IFaker.Phone.get -> Phoney.Modules.PhoneModule!
+Phoney.IFaker.Pick(string! path) -> string!
+Phoney.IFaker.Random.get -> Phoney.SeededRandom!
+Phoney.IFaker.ReferenceDate.get -> System.DateTimeOffset
+Phoney.IFaker.ReferenceDate.set -> void
+Phoney.IFaker.Science.get -> Phoney.Modules.ScienceModule!
+Phoney.IFaker.Seed(long seed) -> Phoney.IFaker!
+Phoney.IFaker.String.get -> Phoney.Modules.StringModule!
+Phoney.IFaker.System.get -> Phoney.Modules.SystemModule!
+Phoney.IFaker.TimeProvider.get -> System.TimeProvider?
+Phoney.IFaker.TimeProvider.set -> void
+Phoney.IFaker.TryPick(string! path) -> string?
+Phoney.IFaker.Vehicle.get -> Phoney.Modules.VehicleModule!
+Phoney.IFaker.Word.get -> Phoney.Modules.WordModule!
+Phoney.LifecycleBuilder<T, TState>
+Phoney.LifecycleBuilder<T, TState>.EndsIn(TState state, double weight) -> Phoney.LifecycleBuilder<T, TState>!
+Phoney.LifecycleBuilder<T, TState>.From(TState state) -> Phoney.LifecycleBuilder<T, TState>!
+Phoney.LifecycleBuilder<T, TState>.MaxTransitions(int count) -> Phoney.LifecycleBuilder<T, TState>!
+Phoney.LifecycleBuilder<T, TState>.Stamp<TValue>(TState state, System.Linq.Expressions.Expression<System.Func<T, TValue>!>! member) -> Phoney.LifecycleBuilder<T, TState>!
+Phoney.LifecycleBuilder<T, TState>.Start(TState state) -> Phoney.LifecycleBuilder<T, TState>!
+Phoney.LifecycleBuilder<T, TState>.Stays(double weight) -> Phoney.LifecycleBuilder<T, TState>!
+Phoney.LifecycleBuilder<T, TState>.To(TState state, double weight = 1, (System.TimeSpan Min, System.TimeSpan Max)? after = null) -> Phoney.LifecycleBuilder<T, TState>!
+Phoney.LocaleBuilder
+Phoney.LocaleBuilder.Cities(params string![]! cities) -> Phoney.LocaleBuilder!
+Phoney.LocaleBuilder.CompanyNames(params string![]! names) -> Phoney.LocaleBuilder!
+Phoney.LocaleBuilder.Countries(params string![]! countries) -> Phoney.LocaleBuilder!
+Phoney.LocaleBuilder.EmailDomains(params string![]! domains) -> Phoney.LocaleBuilder!
+Phoney.LocaleBuilder.FallbackTo(params string![]! codes) -> Phoney.LocaleBuilder!
+Phoney.LocaleBuilder.FirstNames(params string![]! names) -> Phoney.LocaleBuilder!
+Phoney.LocaleBuilder.FirstNames(Phoney.Modules.Sex sex, params string![]! names) -> Phoney.LocaleBuilder!
+Phoney.LocaleBuilder.ImportJson(string! json) -> Phoney.LocaleBuilder!
+Phoney.LocaleBuilder.ImportJson(System.IO.Stream! utf8Json) -> Phoney.LocaleBuilder!
+Phoney.LocaleBuilder.JobTitles(params string![]! titles) -> Phoney.LocaleBuilder!
+Phoney.LocaleBuilder.LastNames(params string![]! names) -> Phoney.LocaleBuilder!
+Phoney.LocaleBuilder.LastNames(Phoney.Modules.Sex sex, params string![]! names) -> Phoney.LocaleBuilder!
+Phoney.LocaleBuilder.LoremWords(params string![]! words) -> Phoney.LocaleBuilder!
+Phoney.LocaleBuilder.PhoneFormats(params string![]! formats) -> Phoney.LocaleBuilder!
+Phoney.LocaleBuilder.Set(string! path, params string![]! values) -> Phoney.LocaleBuilder!
+Phoney.LocaleBuilder.SetInts(string! path, params int[]! values) -> Phoney.LocaleBuilder!
+Phoney.LocaleBuilder.SetWeighted(string! path, params (string! Value, int Weight)[]! values) -> Phoney.LocaleBuilder!
+Phoney.LocaleBuilder.States(params string![]! states) -> Phoney.LocaleBuilder!
+Phoney.LocaleBuilder.Streets(params string![]! streets) -> Phoney.LocaleBuilder!
+Phoney.LocaleBuilder.Title(string! title) -> Phoney.LocaleBuilder!
+Phoney.LocaleBuilder.Unavailable(string! path) -> Phoney.LocaleBuilder!
+Phoney.LocaleBuilder.ZipCodeFormats(params string![]! formats) -> Phoney.LocaleBuilder!
+Phoney.LocaleInfo
+Phoney.LocaleInfo.<Clone>$() -> Phoney.LocaleInfo!
+Phoney.LocaleInfo.Code.get -> string!
+Phoney.LocaleInfo.Code.init -> void
+Phoney.LocaleInfo.Country.get -> string?
+Phoney.LocaleInfo.Country.init -> void
+Phoney.LocaleInfo.Deconstruct(out string! Code, out string? Title, out string? Endonym, out string? Language, out string? Country, out string? Script, out string? Direction, out System.Collections.Generic.IReadOnlyList<string!>! Fallback) -> void
+Phoney.LocaleInfo.Direction.get -> string?
+Phoney.LocaleInfo.Direction.init -> void
+Phoney.LocaleInfo.Endonym.get -> string?
+Phoney.LocaleInfo.Endonym.init -> void
+Phoney.LocaleInfo.Equals(Phoney.LocaleInfo? other) -> bool
+Phoney.LocaleInfo.Fallback.get -> System.Collections.Generic.IReadOnlyList<string!>!
+Phoney.LocaleInfo.Fallback.init -> void
+Phoney.LocaleInfo.Language.get -> string?
+Phoney.LocaleInfo.Language.init -> void
+Phoney.LocaleInfo.LocaleInfo(string! Code, string? Title, string? Endonym, string? Language, string? Country, string? Script, string? Direction, System.Collections.Generic.IReadOnlyList<string!>! Fallback) -> void
+Phoney.LocaleInfo.Script.get -> string?
+Phoney.LocaleInfo.Script.init -> void
+Phoney.LocaleInfo.Title.get -> string?
+Phoney.LocaleInfo.Title.init -> void
+Phoney.Locales
+Phoney.MemberRules
+Phoney.MemberRules<T, TValue>
+Phoney.MemberRules<T, TValue>.Boundary() -> Phoney.MemberRules<T, TValue>
+Phoney.MemberRules<T, TValue>.Cycle(System.Collections.Generic.IReadOnlyList<TValue>! values) -> Phoney.MemberRules<T, TValue>
+Phoney.MemberRules<T, TValue>.From(System.Func<Phoney.Faker!, T, TValue>! factory) -> Phoney.MemberRules<T, TValue>
+Phoney.MemberRules<T, TValue>.From(System.Func<Phoney.Faker!, TValue>! factory) -> Phoney.MemberRules<T, TValue>
+Phoney.MemberRules<T, TValue>.From<TGenerated>(Phoney.ObjectGenerator<TGenerated>! generator) -> Phoney.MemberRules<T, TValue>
+Phoney.MemberRules<T, TValue>.Ignore() -> Phoney.MemberRules<T, TValue>
+Phoney.MemberRules<T, TValue>.Invalid() -> Phoney.MemberRules<T, TValue>
+Phoney.MemberRules<T, TValue>.Is(TValue value) -> Phoney.MemberRules<T, TValue>
+Phoney.MemberRules<T, TValue>.Lifecycle(System.Func<Phoney.LifecycleBuilder<T, TValue>!, Phoney.LifecycleBuilder<T, TValue>!>! lifecycle) -> Phoney.MemberRules<T, TValue>
+Phoney.MemberRules<T, TValue>.MemberRules() -> void
+Phoney.MemberRules<T, TValue>.OneOf(params (TValue Value, double Weight)[]! choices) -> Phoney.MemberRules<T, TValue>
+Phoney.MemberRules<T, TValue>.OneOf(System.Collections.Generic.IReadOnlyList<TValue>! values) -> Phoney.MemberRules<T, TValue>
+Phoney.MemberRules<T, TValue>.OneOf(System.Collections.Generic.IReadOnlyList<TValue>! values, System.Collections.Generic.IReadOnlyList<double>! weights) -> Phoney.MemberRules<T, TValue>
+Phoney.MemberRules<T, TValue>.OneOf<TSource>(System.Collections.Generic.IReadOnlyList<TSource>! source, System.Func<TSource, TValue>! select) -> Phoney.MemberRules<T, TValue>
+Phoney.MemberRules<T, TValue>.OneOf<TSource>(System.Collections.Generic.IReadOnlyList<TSource>! source, System.Func<TSource, TValue>! select, System.Func<TSource, double>! weight) -> Phoney.MemberRules<T, TValue>
+Phoney.MemberRules<T, TValue>.Sequence(System.Func<long, TValue>! factory) -> Phoney.MemberRules<T, TValue>
+Phoney.MemberRules<T, TValue>.Unique(int maxAttempts = 1000) -> Phoney.MemberRules<T, TValue>
+Phoney.MemberRules<T, TValue>.Where(System.Func<TValue, bool>! predicate, int maxAttempts = 1000) -> Phoney.MemberRules<T, TValue>
+Phoney.Modules.AddressProfile
+Phoney.Modules.AddressProfile.<Clone>$() -> Phoney.Modules.AddressProfile!
+Phoney.Modules.AddressProfile.AddressProfile(string! Street, string! City, string? ZipCode, string? State, string? Country, string? CountryCode) -> void
+Phoney.Modules.AddressProfile.City.get -> string!
+Phoney.Modules.AddressProfile.City.init -> void
+Phoney.Modules.AddressProfile.Country.get -> string?
+Phoney.Modules.AddressProfile.Country.init -> void
+Phoney.Modules.AddressProfile.CountryCode.get -> string?
+Phoney.Modules.AddressProfile.CountryCode.init -> void
+Phoney.Modules.AddressProfile.Deconstruct(out string! Street, out string! City, out string? ZipCode, out string? State, out string? Country, out string? CountryCode) -> void
+Phoney.Modules.AddressProfile.Equals(Phoney.Modules.AddressProfile? other) -> bool
+Phoney.Modules.AddressProfile.State.get -> string?
+Phoney.Modules.AddressProfile.State.init -> void
+Phoney.Modules.AddressProfile.Street.get -> string!
+Phoney.Modules.AddressProfile.Street.init -> void
+Phoney.Modules.AddressProfile.ZipCode.get -> string?
+Phoney.Modules.AddressProfile.ZipCode.init -> void
+Phoney.Modules.AircraftType
+Phoney.Modules.AircraftType.Narrowbody = 0 -> Phoney.Modules.AircraftType
+Phoney.Modules.AircraftType.Regional = 1 -> Phoney.Modules.AircraftType
+Phoney.Modules.AircraftType.Widebody = 2 -> Phoney.Modules.AircraftType
+Phoney.Modules.Airline
+Phoney.Modules.Airline.Airline() -> void
+Phoney.Modules.Airline.Airline(string! Name, string! IataCode) -> void
+Phoney.Modules.Airline.Deconstruct(out string! Name, out string! IataCode) -> void
+Phoney.Modules.Airline.Equals(Phoney.Modules.Airline other) -> bool
+Phoney.Modules.Airline.IataCode.get -> string!
+Phoney.Modules.Airline.IataCode.init -> void
+Phoney.Modules.Airline.Name.get -> string!
+Phoney.Modules.Airline.Name.init -> void
+Phoney.Modules.AirlineModule
+Phoney.Modules.AirlineModule.AircraftType() -> Phoney.Modules.AircraftType
+Phoney.Modules.AirlineModule.Airline() -> Phoney.Modules.Airline
+Phoney.Modules.AirlineModule.Airplane() -> Phoney.Modules.Airplane
+Phoney.Modules.AirlineModule.Airport() -> Phoney.Modules.Airport
+Phoney.Modules.AirlineModule.FlightNumber(int? length = null, bool addLeadingZeros = false) -> string!
+Phoney.Modules.AirlineModule.RecordLocator(bool allowNumerics = false, bool allowVisuallySimilarCharacters = false) -> string!
+Phoney.Modules.AirlineModule.Seat(Phoney.Modules.AircraftType aircraftType = Phoney.Modules.AircraftType.Narrowbody) -> string!
+Phoney.Modules.Airplane
+Phoney.Modules.Airplane.Airplane() -> void
+Phoney.Modules.Airplane.Airplane(string! Name, string! IataTypeCode) -> void
+Phoney.Modules.Airplane.Deconstruct(out string! Name, out string! IataTypeCode) -> void
+Phoney.Modules.Airplane.Equals(Phoney.Modules.Airplane other) -> bool
+Phoney.Modules.Airplane.IataTypeCode.get -> string!
+Phoney.Modules.Airplane.IataTypeCode.init -> void
+Phoney.Modules.Airplane.Name.get -> string!
+Phoney.Modules.Airplane.Name.init -> void
+Phoney.Modules.Airport
+Phoney.Modules.Airport.Airport() -> void
+Phoney.Modules.Airport.Airport(string! Name, string! IataCode) -> void
+Phoney.Modules.Airport.Deconstruct(out string! Name, out string! IataCode) -> void
+Phoney.Modules.Airport.Equals(Phoney.Modules.Airport other) -> bool
+Phoney.Modules.Airport.IataCode.get -> string!
+Phoney.Modules.Airport.IataCode.init -> void
+Phoney.Modules.Airport.Name.get -> string!
+Phoney.Modules.Airport.Name.init -> void
+Phoney.Modules.AnimalModule
+Phoney.Modules.AnimalModule.Bear() -> string!
+Phoney.Modules.AnimalModule.Bird() -> string!
+Phoney.Modules.AnimalModule.Cat() -> string!
+Phoney.Modules.AnimalModule.Cetacean() -> string!
+Phoney.Modules.AnimalModule.Cow() -> string!
+Phoney.Modules.AnimalModule.Crocodilia() -> string!
+Phoney.Modules.AnimalModule.Dog() -> string!
+Phoney.Modules.AnimalModule.Fish() -> string!
+Phoney.Modules.AnimalModule.Horse() -> string!
+Phoney.Modules.AnimalModule.Insect() -> string!
+Phoney.Modules.AnimalModule.Lion() -> string!
+Phoney.Modules.AnimalModule.PetName() -> string!
+Phoney.Modules.AnimalModule.Rabbit() -> string!
+Phoney.Modules.AnimalModule.Rodent() -> string!
+Phoney.Modules.AnimalModule.Snake() -> string!
+Phoney.Modules.AnimalModule.Type() -> string!
+Phoney.Modules.BitcoinAddressFamily
+Phoney.Modules.BitcoinAddressFamily.Bech32 = 2 -> Phoney.Modules.BitcoinAddressFamily
+Phoney.Modules.BitcoinAddressFamily.Legacy = 0 -> Phoney.Modules.BitcoinAddressFamily
+Phoney.Modules.BitcoinAddressFamily.Segwit = 1 -> Phoney.Modules.BitcoinAddressFamily
+Phoney.Modules.BitcoinAddressFamily.Taproot = 3 -> Phoney.Modules.BitcoinAddressFamily
+Phoney.Modules.BitcoinNetwork
+Phoney.Modules.BitcoinNetwork.Mainnet = 0 -> Phoney.Modules.BitcoinNetwork
+Phoney.Modules.BitcoinNetwork.Testnet = 1 -> Phoney.Modules.BitcoinNetwork
+Phoney.Modules.BookModule
+Phoney.Modules.BookModule.Author() -> string!
+Phoney.Modules.BookModule.Format() -> string!
+Phoney.Modules.BookModule.Genre() -> string!
+Phoney.Modules.BookModule.Publisher() -> string!
+Phoney.Modules.BookModule.Series() -> string!
+Phoney.Modules.BookModule.Title() -> string!
+Phoney.Modules.CardIssuer
+Phoney.Modules.CardIssuer.AmericanExpress = 0 -> Phoney.Modules.CardIssuer
+Phoney.Modules.CardIssuer.DinersClub = 1 -> Phoney.Modules.CardIssuer
+Phoney.Modules.CardIssuer.Discover = 2 -> Phoney.Modules.CardIssuer
+Phoney.Modules.CardIssuer.Jcb = 3 -> Phoney.Modules.CardIssuer
+Phoney.Modules.CardIssuer.Mastercard = 4 -> Phoney.Modules.CardIssuer
+Phoney.Modules.CardIssuer.UnionPay = 5 -> Phoney.Modules.CardIssuer
+Phoney.Modules.CardIssuer.Visa = 6 -> Phoney.Modules.CardIssuer
+Phoney.Modules.Casing
+Phoney.Modules.Casing.Lower = 2 -> Phoney.Modules.Casing
+Phoney.Modules.Casing.Mixed = 0 -> Phoney.Modules.Casing
+Phoney.Modules.Casing.Upper = 1 -> Phoney.Modules.Casing
+Phoney.Modules.ChemicalElement
+Phoney.Modules.ChemicalElement.AtomicNumber.get -> int
+Phoney.Modules.ChemicalElement.AtomicNumber.init -> void
+Phoney.Modules.ChemicalElement.ChemicalElement() -> void
+Phoney.Modules.ChemicalElement.ChemicalElement(string! Symbol, string! Name, int AtomicNumber) -> void
+Phoney.Modules.ChemicalElement.Deconstruct(out string! Symbol, out string! Name, out int AtomicNumber) -> void
+Phoney.Modules.ChemicalElement.Equals(Phoney.Modules.ChemicalElement other) -> bool
+Phoney.Modules.ChemicalElement.Name.get -> string!
+Phoney.Modules.ChemicalElement.Name.init -> void
+Phoney.Modules.ChemicalElement.Symbol.get -> string!
+Phoney.Modules.ChemicalElement.Symbol.init -> void
+Phoney.Modules.CmykColor
+Phoney.Modules.CmykColor.CmykColor() -> void
+Phoney.Modules.CmykColor.CmykColor(double Cyan, double Magenta, double Yellow, double Key) -> void
+Phoney.Modules.CmykColor.Cyan.get -> double
+Phoney.Modules.CmykColor.Cyan.init -> void
+Phoney.Modules.CmykColor.Deconstruct(out double Cyan, out double Magenta, out double Yellow, out double Key) -> void
+Phoney.Modules.CmykColor.Equals(Phoney.Modules.CmykColor other) -> bool
+Phoney.Modules.CmykColor.Key.get -> double
+Phoney.Modules.CmykColor.Key.init -> void
+Phoney.Modules.CmykColor.Magenta.get -> double
+Phoney.Modules.CmykColor.Magenta.init -> void
+Phoney.Modules.CmykColor.ToCss() -> string!
+Phoney.Modules.CmykColor.Yellow.get -> double
+Phoney.Modules.CmykColor.Yellow.init -> void
+Phoney.Modules.ColorModule
+Phoney.Modules.ColorModule.Cmyk() -> Phoney.Modules.CmykColor
+Phoney.Modules.ColorModule.ColorByCssColorSpace(Phoney.Modules.CssSpace space = Phoney.Modules.CssSpace.Srgb) -> string!
+Phoney.Modules.ColorModule.CssSupportedFunction() -> Phoney.Modules.CssFunction
+Phoney.Modules.ColorModule.CssSupportedSpace() -> Phoney.Modules.CssSpace
+Phoney.Modules.ColorModule.Hex(string! prefix = "#", Phoney.Modules.Casing casing = Phoney.Modules.Casing.Lower, bool includeAlpha = false) -> string!
+Phoney.Modules.ColorModule.Hsl(bool includeAlpha = false) -> Phoney.Modules.HslColor
+Phoney.Modules.ColorModule.Human() -> string!
+Phoney.Modules.ColorModule.Hwb() -> Phoney.Modules.HwbColor
+Phoney.Modules.ColorModule.Lab() -> Phoney.Modules.LabColor
+Phoney.Modules.ColorModule.Lch() -> Phoney.Modules.LchColor
+Phoney.Modules.ColorModule.Rgb(bool includeAlpha = false) -> Phoney.Modules.RgbColor
+Phoney.Modules.ColorModule.Space() -> string!
+Phoney.Modules.CommerceModule
+Phoney.Modules.CommerceModule.Department() -> string!
+Phoney.Modules.CommerceModule.Ean13(string! prefix = "") -> string!
+Phoney.Modules.CommerceModule.Ean8(string! prefix = "") -> string!
+Phoney.Modules.CommerceModule.Isbn(Phoney.Modules.IsbnVariant variant = Phoney.Modules.IsbnVariant.Isbn13, string! separator = "-") -> string!
+Phoney.Modules.CommerceModule.Price(decimal min = 1, decimal max = 1000, int decimals = 2) -> decimal
+Phoney.Modules.CommerceModule.PriceText(string! symbol = "", decimal min = 1, decimal max = 1000, int decimals = 2) -> string!
+Phoney.Modules.CommerceModule.Product() -> string!
+Phoney.Modules.CommerceModule.ProductAdjective() -> string!
+Phoney.Modules.CommerceModule.ProductDescription() -> string!
+Phoney.Modules.CommerceModule.ProductMaterial() -> string!
+Phoney.Modules.CommerceModule.ProductName() -> string!
+Phoney.Modules.CommerceModule.Upc(string! prefix = "") -> string!
+Phoney.Modules.CompanyModule
+Phoney.Modules.CompanyModule.BuzzAdjective() -> string!
+Phoney.Modules.CompanyModule.BuzzNoun() -> string!
+Phoney.Modules.CompanyModule.BuzzPhrase() -> string!
+Phoney.Modules.CompanyModule.BuzzVerb() -> string!
+Phoney.Modules.CompanyModule.CatchPhrase() -> string!
+Phoney.Modules.CompanyModule.CatchPhraseAdjective() -> string!
+Phoney.Modules.CompanyModule.CatchPhraseDescriptor() -> string!
+Phoney.Modules.CompanyModule.CatchPhraseNoun() -> string!
+Phoney.Modules.CompanyModule.Name() -> string!
+Phoney.Modules.CountryCodeFormat
+Phoney.Modules.CountryCodeFormat.Alpha2 = 0 -> Phoney.Modules.CountryCodeFormat
+Phoney.Modules.CountryCodeFormat.Alpha3 = 1 -> Phoney.Modules.CountryCodeFormat
+Phoney.Modules.CountryCodeFormat.Numeric = 2 -> Phoney.Modules.CountryCodeFormat
+Phoney.Modules.CssFunction
+Phoney.Modules.CssFunction.Cmyk = 5 -> Phoney.Modules.CssFunction
+Phoney.Modules.CssFunction.Color = 8 -> Phoney.Modules.CssFunction
+Phoney.Modules.CssFunction.Hsl = 2 -> Phoney.Modules.CssFunction
+Phoney.Modules.CssFunction.Hsla = 3 -> Phoney.Modules.CssFunction
+Phoney.Modules.CssFunction.Hwb = 4 -> Phoney.Modules.CssFunction
+Phoney.Modules.CssFunction.Lab = 6 -> Phoney.Modules.CssFunction
+Phoney.Modules.CssFunction.Lch = 7 -> Phoney.Modules.CssFunction
+Phoney.Modules.CssFunction.Rgb = 0 -> Phoney.Modules.CssFunction
+Phoney.Modules.CssFunction.Rgba = 1 -> Phoney.Modules.CssFunction
+Phoney.Modules.CssSpace
+Phoney.Modules.CssSpace.A98Rgb = 3 -> Phoney.Modules.CssSpace
+Phoney.Modules.CssSpace.DisplayP3 = 1 -> Phoney.Modules.CssSpace
+Phoney.Modules.CssSpace.ProphotoRgb = 4 -> Phoney.Modules.CssSpace
+Phoney.Modules.CssSpace.Rec2020 = 2 -> Phoney.Modules.CssSpace
+Phoney.Modules.CssSpace.Srgb = 0 -> Phoney.Modules.CssSpace
+Phoney.Modules.Currency
+Phoney.Modules.Currency.Code.get -> string!
+Phoney.Modules.Currency.Code.init -> void
+Phoney.Modules.Currency.Currency() -> void
+Phoney.Modules.Currency.Currency(string! Name, string! Code, string! Symbol, string! NumericCode) -> void
+Phoney.Modules.Currency.Deconstruct(out string! Name, out string! Code, out string! Symbol, out string! NumericCode) -> void
+Phoney.Modules.Currency.Equals(Phoney.Modules.Currency other) -> bool
+Phoney.Modules.Currency.Name.get -> string!
+Phoney.Modules.Currency.Name.init -> void
+Phoney.Modules.Currency.NumericCode.get -> string!
+Phoney.Modules.Currency.NumericCode.init -> void
+Phoney.Modules.Currency.Symbol.get -> string!
+Phoney.Modules.Currency.Symbol.init -> void
+Phoney.Modules.DatabaseModule
+Phoney.Modules.DatabaseModule.Collation() -> string!
+Phoney.Modules.DatabaseModule.Column() -> string!
+Phoney.Modules.DatabaseModule.Engine() -> string!
+Phoney.Modules.DatabaseModule.MongoDbObjectId() -> string!
+Phoney.Modules.DatabaseModule.Type() -> string!
+Phoney.Modules.DateModule
+Phoney.Modules.DateModule.Anytime(System.DateTimeOffset? referenceDate = null) -> System.DateTimeOffset
+Phoney.Modules.DateModule.Between(System.DateOnly from, System.DateOnly to) -> System.DateOnly
+Phoney.Modules.DateModule.Between(System.DateTimeOffset from, System.DateTimeOffset to) -> System.DateTimeOffset
+Phoney.Modules.DateModule.Betweens(System.DateTimeOffset from, System.DateTimeOffset to, int count = 3) -> System.DateTimeOffset[]!
+Phoney.Modules.DateModule.Birthdate(int minAge = 18, int maxAge = 80, System.DateTimeOffset? referenceDate = null) -> System.DateOnly
+Phoney.Modules.DateModule.BirthdateInYears(int minYear, int maxYear) -> System.DateOnly
+Phoney.Modules.DateModule.Future(int minYears, int maxYears, System.DateTimeOffset? referenceDate = null) -> System.DateTimeOffset
+Phoney.Modules.DateModule.Future(int years = 1, System.DateTimeOffset? referenceDate = null) -> System.DateTimeOffset
+Phoney.Modules.DateModule.Month(bool abbreviated = false, bool context = false) -> string!
+Phoney.Modules.DateModule.Past(int minYears, int maxYears, System.DateTimeOffset? referenceDate = null) -> System.DateTimeOffset
+Phoney.Modules.DateModule.Past(int years = 1, System.DateTimeOffset? referenceDate = null) -> System.DateTimeOffset
+Phoney.Modules.DateModule.Recent(int days = 1, System.DateTimeOffset? referenceDate = null) -> System.DateTimeOffset
+Phoney.Modules.DateModule.Soon(int days = 1, System.DateTimeOffset? referenceDate = null) -> System.DateTimeOffset
+Phoney.Modules.DateModule.TimeOfDay() -> System.TimeOnly
+Phoney.Modules.DateModule.TimeZone() -> string!
+Phoney.Modules.DateModule.Weekday(bool abbreviated = false, bool context = false) -> string!
+Phoney.Modules.EmojiType
+Phoney.Modules.EmojiType.Activity = 0 -> Phoney.Modules.EmojiType
+Phoney.Modules.EmojiType.Body = 1 -> Phoney.Modules.EmojiType
+Phoney.Modules.EmojiType.Flag = 2 -> Phoney.Modules.EmojiType
+Phoney.Modules.EmojiType.Food = 3 -> Phoney.Modules.EmojiType
+Phoney.Modules.EmojiType.Nature = 4 -> Phoney.Modules.EmojiType
+Phoney.Modules.EmojiType.Object = 5 -> Phoney.Modules.EmojiType
+Phoney.Modules.EmojiType.Person = 6 -> Phoney.Modules.EmojiType
+Phoney.Modules.EmojiType.Smiley = 7 -> Phoney.Modules.EmojiType
+Phoney.Modules.EmojiType.Symbol = 8 -> Phoney.Modules.EmojiType
+Phoney.Modules.EmojiType.Travel = 9 -> Phoney.Modules.EmojiType
+Phoney.Modules.FakerModule
+Phoney.Modules.FinanceModule
+Phoney.Modules.FinanceModule.AccountName() -> string!
+Phoney.Modules.FinanceModule.AccountNumber(int length = 8) -> string!
+Phoney.Modules.FinanceModule.Amount(decimal min = 0, decimal max = 1000, int decimals = 2) -> decimal
+Phoney.Modules.FinanceModule.AmountText(decimal min = 0, decimal max = 1000, int decimals = 2, string! symbol = "", System.Globalization.CultureInfo? culture = null) -> string!
+Phoney.Modules.FinanceModule.Bic(bool? includeBranchCode = null) -> string!
+Phoney.Modules.FinanceModule.BitcoinAddress(Phoney.Modules.BitcoinAddressFamily? type = null, Phoney.Modules.BitcoinNetwork network = Phoney.Modules.BitcoinNetwork.Mainnet) -> string!
+Phoney.Modules.FinanceModule.CreditCardCvv() -> string!
+Phoney.Modules.FinanceModule.CreditCardIssuer() -> Phoney.Modules.CardIssuer
+Phoney.Modules.FinanceModule.CreditCardNumber(Phoney.Modules.CardIssuer? issuer = null) -> string!
+Phoney.Modules.FinanceModule.CreditCardNumber(string! format) -> string!
+Phoney.Modules.FinanceModule.Currency() -> Phoney.Modules.Currency
+Phoney.Modules.FinanceModule.CurrencyCode() -> string!
+Phoney.Modules.FinanceModule.CurrencyName() -> string!
+Phoney.Modules.FinanceModule.CurrencyNumericCode() -> string!
+Phoney.Modules.FinanceModule.CurrencySymbol() -> string!
+Phoney.Modules.FinanceModule.EthereumAddress() -> string!
+Phoney.Modules.FinanceModule.Iban(string? countryCode = null, bool formatted = false) -> string!
+Phoney.Modules.FinanceModule.LitecoinAddress() -> string!
+Phoney.Modules.FinanceModule.Pin(int length = 4) -> string!
+Phoney.Modules.FinanceModule.RoutingNumber() -> string!
+Phoney.Modules.FinanceModule.TransactionDescription() -> string!
+Phoney.Modules.FinanceModule.TransactionType() -> string!
+Phoney.Modules.FoodModule
+Phoney.Modules.FoodModule.Adjective() -> string!
+Phoney.Modules.FoodModule.Description() -> string!
+Phoney.Modules.FoodModule.Dish() -> string!
+Phoney.Modules.FoodModule.EthnicCategory() -> string!
+Phoney.Modules.FoodModule.Fruit() -> string!
+Phoney.Modules.FoodModule.Ingredient() -> string!
+Phoney.Modules.FoodModule.Meat() -> string!
+Phoney.Modules.FoodModule.Spice() -> string!
+Phoney.Modules.FoodModule.Vegetable() -> string!
+Phoney.Modules.GitModule
+Phoney.Modules.GitModule.Branch() -> string!
+Phoney.Modules.GitModule.CommitDate() -> string!
+Phoney.Modules.GitModule.CommitEntry(string! lineEnding = "\n") -> string!
+Phoney.Modules.GitModule.CommitMessage() -> string!
+Phoney.Modules.GitModule.CommitSha(int length = 40) -> string!
+Phoney.Modules.HackerModule
+Phoney.Modules.HackerModule.Abbreviation() -> string!
+Phoney.Modules.HackerModule.Adjective() -> string!
+Phoney.Modules.HackerModule.IngVerb() -> string!
+Phoney.Modules.HackerModule.Noun() -> string!
+Phoney.Modules.HackerModule.Phrase() -> string!
+Phoney.Modules.HackerModule.Verb() -> string!
+Phoney.Modules.HelpersModule
+Phoney.Modules.HelpersModule.FromRegExp(string! pattern) -> string!
+Phoney.Modules.HelpersModule.Maybe<T>(System.Func<T>! factory, double probability = 0.5) -> T?
+Phoney.Modules.HelpersModule.Multiple<T>(System.Func<T>! factory, int count = 3) -> System.Collections.Generic.List<T>!
+Phoney.Modules.HelpersModule.Multiple<T>(System.Func<T>! factory, int min, int max) -> System.Collections.Generic.List<T>!
+Phoney.Modules.HelpersModule.UniqueValues<T>(System.Func<T>! factory, int count) -> System.Collections.Generic.List<T>!
+Phoney.Modules.HslColor
+Phoney.Modules.HslColor.Alpha.get -> double?
+Phoney.Modules.HslColor.Alpha.init -> void
+Phoney.Modules.HslColor.Deconstruct(out int Hue, out double Saturation, out double Lightness, out double? Alpha) -> void
+Phoney.Modules.HslColor.Equals(Phoney.Modules.HslColor other) -> bool
+Phoney.Modules.HslColor.HslColor() -> void
+Phoney.Modules.HslColor.HslColor(int Hue, double Saturation, double Lightness, double? Alpha = null) -> void
+Phoney.Modules.HslColor.Hue.get -> int
+Phoney.Modules.HslColor.Hue.init -> void
+Phoney.Modules.HslColor.Lightness.get -> double
+Phoney.Modules.HslColor.Lightness.init -> void
+Phoney.Modules.HslColor.Saturation.get -> double
+Phoney.Modules.HslColor.Saturation.init -> void
+Phoney.Modules.HslColor.ToCss() -> string!
+Phoney.Modules.HttpStatusCodeType
+Phoney.Modules.HttpStatusCodeType.ClientError = 3 -> Phoney.Modules.HttpStatusCodeType
+Phoney.Modules.HttpStatusCodeType.Informational = 0 -> Phoney.Modules.HttpStatusCodeType
+Phoney.Modules.HttpStatusCodeType.Redirection = 2 -> Phoney.Modules.HttpStatusCodeType
+Phoney.Modules.HttpStatusCodeType.ServerError = 4 -> Phoney.Modules.HttpStatusCodeType
+Phoney.Modules.HttpStatusCodeType.Success = 1 -> Phoney.Modules.HttpStatusCodeType
+Phoney.Modules.HwbColor
+Phoney.Modules.HwbColor.Blackness.get -> double
+Phoney.Modules.HwbColor.Blackness.init -> void
+Phoney.Modules.HwbColor.Deconstruct(out int Hue, out double Whiteness, out double Blackness) -> void
+Phoney.Modules.HwbColor.Equals(Phoney.Modules.HwbColor other) -> bool
+Phoney.Modules.HwbColor.Hue.get -> int
+Phoney.Modules.HwbColor.Hue.init -> void
+Phoney.Modules.HwbColor.HwbColor() -> void
+Phoney.Modules.HwbColor.HwbColor(int Hue, double Whiteness, double Blackness) -> void
+Phoney.Modules.HwbColor.ToCss() -> string!
+Phoney.Modules.HwbColor.Whiteness.get -> double
+Phoney.Modules.HwbColor.Whiteness.init -> void
+Phoney.Modules.ImageModule
+Phoney.Modules.ImageModule.Avatar(Phoney.Modules.Sex? sex = null, int size = 512) -> string!
+Phoney.Modules.ImageModule.AvatarGitHub() -> string!
+Phoney.Modules.ImageModule.DataUri(int? width = null, int? height = null, string? color = null, bool base64 = false) -> string!
+Phoney.Modules.ImageModule.Url(int? width = null, int? height = null) -> string!
+Phoney.Modules.ImageSources
+Phoney.Modules.InternetModule
+Phoney.Modules.InternetModule.Color(int redBase = 0, int greenBase = 0, int blueBase = 0) -> string!
+Phoney.Modules.InternetModule.DisplayName(string? firstName = null, string? lastName = null) -> string!
+Phoney.Modules.InternetModule.DomainName() -> string!
+Phoney.Modules.InternetModule.DomainSuffix() -> string!
+Phoney.Modules.InternetModule.DomainWord() -> string!
+Phoney.Modules.InternetModule.Email(string? firstName = null, string? lastName = null, string? provider = null, bool allowSpecialCharacters = false) -> string!
+Phoney.Modules.InternetModule.Emoji(params Phoney.Modules.EmojiType[]! types) -> string!
+Phoney.Modules.InternetModule.ExampleEmail(string? firstName = null, string? lastName = null, bool allowSpecialCharacters = false) -> string!
+Phoney.Modules.InternetModule.HttpMethod() -> string!
+Phoney.Modules.InternetModule.HttpStatusCode(params Phoney.Modules.HttpStatusCodeType[]! types) -> int
+Phoney.Modules.InternetModule.Ip() -> string!
+Phoney.Modules.InternetModule.Ipv4(Phoney.Modules.IPv4Network network = Phoney.Modules.IPv4Network.Any) -> string!
+Phoney.Modules.InternetModule.Ipv4(string! cidrBlock) -> string!
+Phoney.Modules.InternetModule.Ipv6() -> string!
+Phoney.Modules.InternetModule.Jwt() -> string!
+Phoney.Modules.InternetModule.JwtAlgorithm() -> string!
+Phoney.Modules.InternetModule.Mac(string! separator = ":") -> string!
+Phoney.Modules.InternetModule.Password(int length = 15, bool memorable = false, System.Text.RegularExpressions.Regex? pattern = null, string! prefix = "") -> string!
+Phoney.Modules.InternetModule.Port() -> int
+Phoney.Modules.InternetModule.Protocol() -> string!
+Phoney.Modules.InternetModule.Url(bool? appendSlash = null, string! protocol = "https") -> string!
+Phoney.Modules.InternetModule.UserAgent() -> string!
+Phoney.Modules.InternetModule.Username(string? firstName = null, string? lastName = null) -> string!
+Phoney.Modules.IPv4Network
+Phoney.Modules.IPv4Network.Any = 0 -> Phoney.Modules.IPv4Network
+Phoney.Modules.IPv4Network.LinkLocal = 8 -> Phoney.Modules.IPv4Network
+Phoney.Modules.IPv4Network.Loopback = 1 -> Phoney.Modules.IPv4Network
+Phoney.Modules.IPv4Network.Multicast = 9 -> Phoney.Modules.IPv4Network
+Phoney.Modules.IPv4Network.PrivateA = 2 -> Phoney.Modules.IPv4Network
+Phoney.Modules.IPv4Network.PrivateB = 3 -> Phoney.Modules.IPv4Network
+Phoney.Modules.IPv4Network.PrivateC = 4 -> Phoney.Modules.IPv4Network
+Phoney.Modules.IPv4Network.TestNet1 = 5 -> Phoney.Modules.IPv4Network
+Phoney.Modules.IPv4Network.TestNet2 = 6 -> Phoney.Modules.IPv4Network
+Phoney.Modules.IPv4Network.TestNet3 = 7 -> Phoney.Modules.IPv4Network
+Phoney.Modules.IsbnVariant
+Phoney.Modules.IsbnVariant.Isbn10 = 1 -> Phoney.Modules.IsbnVariant
+Phoney.Modules.IsbnVariant.Isbn13 = 0 -> Phoney.Modules.IsbnVariant
+Phoney.Modules.LabColor
+Phoney.Modules.LabColor.A.get -> double
+Phoney.Modules.LabColor.A.init -> void
+Phoney.Modules.LabColor.B.get -> double
+Phoney.Modules.LabColor.B.init -> void
+Phoney.Modules.LabColor.Deconstruct(out double Lightness, out double A, out double B) -> void
+Phoney.Modules.LabColor.Equals(Phoney.Modules.LabColor other) -> bool
+Phoney.Modules.LabColor.LabColor() -> void
+Phoney.Modules.LabColor.LabColor(double Lightness, double A, double B) -> void
+Phoney.Modules.LabColor.Lightness.get -> double
+Phoney.Modules.LabColor.Lightness.init -> void
+Phoney.Modules.LabColor.ToCss() -> string!
+Phoney.Modules.Language
+Phoney.Modules.Language.Alpha2.get -> string!
+Phoney.Modules.Language.Alpha2.init -> void
+Phoney.Modules.Language.Alpha3.get -> string!
+Phoney.Modules.Language.Alpha3.init -> void
+Phoney.Modules.Language.Deconstruct(out string! Name, out string! Alpha2, out string! Alpha3) -> void
+Phoney.Modules.Language.Equals(Phoney.Modules.Language other) -> bool
+Phoney.Modules.Language.Language() -> void
+Phoney.Modules.Language.Language(string! Name, string! Alpha2, string! Alpha3) -> void
+Phoney.Modules.Language.Name.get -> string!
+Phoney.Modules.Language.Name.init -> void
+Phoney.Modules.LchColor
+Phoney.Modules.LchColor.Chroma.get -> double
+Phoney.Modules.LchColor.Chroma.init -> void
+Phoney.Modules.LchColor.Deconstruct(out double Lightness, out double Chroma, out double Hue) -> void
+Phoney.Modules.LchColor.Equals(Phoney.Modules.LchColor other) -> bool
+Phoney.Modules.LchColor.Hue.get -> double
+Phoney.Modules.LchColor.Hue.init -> void
+Phoney.Modules.LchColor.LchColor() -> void
+Phoney.Modules.LchColor.LchColor(double Lightness, double Chroma, double Hue) -> void
+Phoney.Modules.LchColor.Lightness.get -> double
+Phoney.Modules.LchColor.Lightness.init -> void
+Phoney.Modules.LchColor.ToCss() -> string!
+Phoney.Modules.LocationModule
+Phoney.Modules.LocationModule.Address() -> Phoney.Modules.AddressProfile!
+Phoney.Modules.LocationModule.BuildingNumber() -> string!
+Phoney.Modules.LocationModule.CardinalDirection(bool abbreviated = false) -> string!
+Phoney.Modules.LocationModule.City() -> string!
+Phoney.Modules.LocationModule.Continent() -> string!
+Phoney.Modules.LocationModule.Country() -> string!
+Phoney.Modules.LocationModule.CountryCode(Phoney.Modules.CountryCodeFormat format = Phoney.Modules.CountryCodeFormat.Alpha2) -> string!
+Phoney.Modules.LocationModule.County() -> string!
+Phoney.Modules.LocationModule.Direction(bool abbreviated = false) -> string!
+Phoney.Modules.LocationModule.Language() -> Phoney.Modules.Language
+Phoney.Modules.LocationModule.Latitude(double min = -90, double max = 90, int precision = 4) -> double
+Phoney.Modules.LocationModule.Longitude(double min = -180, double max = 180, int precision = 4) -> double
+Phoney.Modules.LocationModule.NearbyGpsCoordinate((double Latitude, double Longitude)? origin = null, double radius = 10, bool isMetric = false) -> (double Latitude, double Longitude)
+Phoney.Modules.LocationModule.OrdinalDirection(bool abbreviated = false) -> string!
+Phoney.Modules.LocationModule.PostalAddress() -> string!
+Phoney.Modules.LocationModule.SecondaryAddress() -> string!
+Phoney.Modules.LocationModule.State(bool abbreviated = false) -> string!
+Phoney.Modules.LocationModule.Street() -> string!
+Phoney.Modules.LocationModule.StreetAddress(bool useFullAddress = false) -> string!
+Phoney.Modules.LocationModule.TimeZone() -> string!
+Phoney.Modules.LocationModule.ZipCode(string? format = null) -> string!
+Phoney.Modules.LocationModule.ZipCodeByState(string! state) -> string!
+Phoney.Modules.LoremModule
+Phoney.Modules.LoremModule.Lines(int? lineCount = null) -> string!
+Phoney.Modules.LoremModule.Paragraph(int sentenceCount = 3) -> string!
+Phoney.Modules.LoremModule.Paragraphs(int paragraphCount = 3, string! separator = "\n") -> string!
+Phoney.Modules.LoremModule.Sentence(int minWords, int maxWords) -> string!
+Phoney.Modules.LoremModule.Sentence(int? wordCount = null) -> string!
+Phoney.Modules.LoremModule.Sentences(int? sentenceCount = null, string! separator = " ") -> string!
+Phoney.Modules.LoremModule.Slug(int wordCount = 3) -> string!
+Phoney.Modules.LoremModule.Text() -> string!
+Phoney.Modules.LoremModule.Word(int? minLength = null, int? maxLength = null, Phoney.Modules.WordLengthStrategy strategy = Phoney.Modules.WordLengthStrategy.Fail) -> string!
+Phoney.Modules.LoremModule.Words(int count = 3) -> string!
+Phoney.Modules.LoremModule.Words(int min, int max) -> string!
+Phoney.Modules.MusicModule
+Phoney.Modules.MusicModule.Album() -> string!
+Phoney.Modules.MusicModule.Artist() -> string!
+Phoney.Modules.MusicModule.Genre() -> string!
+Phoney.Modules.MusicModule.SongName() -> string!
+Phoney.Modules.NationalIdModule
+Phoney.Modules.NationalIdModule.Company(string? country = null, bool formatted = true) -> string!
+Phoney.Modules.NationalIdModule.Person(string? country = null, System.DateOnly? birthDate = null, Phoney.Modules.Sex? sex = null, bool formatted = true) -> string!
+Phoney.Modules.NationalIdModule.Vat(string? country = null, bool formatted = true) -> string!
+Phoney.Modules.NumberModule
+Phoney.Modules.NumberModule.BigInteger(System.Numerics.BigInteger min, System.Numerics.BigInteger max) -> System.Numerics.BigInteger
+Phoney.Modules.NumberModule.Binary(int min = 0, int max = 1) -> string!
+Phoney.Modules.NumberModule.Byte(byte min = 0, byte max = 255) -> byte
+Phoney.Modules.NumberModule.Decimal(decimal min = 0, decimal max = 1, int decimals = 2) -> decimal
+Phoney.Modules.NumberModule.Double(double min = 0, double max = 1, int? fractionDigits = null) -> double
+Phoney.Modules.NumberModule.Half(System.Half? min = null, System.Half? max = null, int? fractionDigits = null) -> System.Half
+Phoney.Modules.NumberModule.Hex(int min = 0, int max = 15) -> string!
+Phoney.Modules.NumberModule.Int(int min = 0, int max = 2147483647, int multipleOf = 1) -> int
+Phoney.Modules.NumberModule.Int128(System.Int128? min = null, System.Int128? max = null) -> System.Int128
+Phoney.Modules.NumberModule.Long(long min = 0, long max = 9223372036854775807, long multipleOf = 1) -> long
+Phoney.Modules.NumberModule.Normal(double mean = 0, double standardDeviation = 1, double? min = null, double? max = null) -> double
+Phoney.Modules.NumberModule.Normal<TNumber>(double mean, double standardDeviation, double? min = null, double? max = null, int? decimals = null) -> TNumber
+Phoney.Modules.NumberModule.Octal(int min = 0, int max = 7) -> string!
+Phoney.Modules.NumberModule.RomanNumeral(int min = 1, int max = 3999) -> string!
+Phoney.Modules.NumberModule.SByte(sbyte min = 0, sbyte max = 127) -> sbyte
+Phoney.Modules.NumberModule.Short(short min = 0, short max = 32767) -> short
+Phoney.Modules.NumberModule.Single(float min = 0, float max = 1, int? fractionDigits = null) -> float
+Phoney.Modules.NumberModule.UInt(uint min = 0, uint max = 4294967295) -> uint
+Phoney.Modules.NumberModule.UInt128(System.UInt128? min = null, System.UInt128? max = null) -> System.UInt128
+Phoney.Modules.NumberModule.ULong(ulong min = 0, ulong max = 18446744073709551615) -> ulong
+Phoney.Modules.NumberModule.UShort(ushort min = 0, ushort max = 65535) -> ushort
+Phoney.Modules.PersonModule
+Phoney.Modules.PersonModule.Bio() -> string!
+Phoney.Modules.PersonModule.FirstName(Phoney.Modules.Sex? sex = null) -> string!
+Phoney.Modules.PersonModule.FullName(string? firstName = null, string? lastName = null, Phoney.Modules.Sex? sex = null) -> string!
+Phoney.Modules.PersonModule.Gender() -> string!
+Phoney.Modules.PersonModule.JobArea() -> string!
+Phoney.Modules.PersonModule.JobDescriptor() -> string!
+Phoney.Modules.PersonModule.JobTitle() -> string!
+Phoney.Modules.PersonModule.JobType() -> string!
+Phoney.Modules.PersonModule.LastName(Phoney.Modules.Sex? sex = null) -> string!
+Phoney.Modules.PersonModule.MiddleName(Phoney.Modules.Sex? sex = null) -> string!
+Phoney.Modules.PersonModule.Prefix(Phoney.Modules.Sex? sex = null) -> string!
+Phoney.Modules.PersonModule.Profile(Phoney.Modules.Sex? sex = null, int minAge = 18, int maxAge = 80) -> Phoney.Modules.PersonProfile!
+Phoney.Modules.PersonModule.Sex() -> Phoney.Modules.Sex
+Phoney.Modules.PersonModule.SexLabel() -> string!
+Phoney.Modules.PersonModule.Suffix() -> string!
+Phoney.Modules.PersonModule.ZodiacSign() -> string!
+Phoney.Modules.PersonProfile
+Phoney.Modules.PersonProfile.<Clone>$() -> Phoney.Modules.PersonProfile!
+Phoney.Modules.PersonProfile.Address.get -> Phoney.Modules.AddressProfile!
+Phoney.Modules.PersonProfile.Address.init -> void
+Phoney.Modules.PersonProfile.Age.get -> int
+Phoney.Modules.PersonProfile.Age.init -> void
+Phoney.Modules.PersonProfile.BirthDate.get -> System.DateOnly
+Phoney.Modules.PersonProfile.BirthDate.init -> void
+Phoney.Modules.PersonProfile.Deconstruct(out Phoney.Modules.Sex Sex, out string! FirstName, out string! LastName, out string! FullName, out string! Email, out string! Username, out string! Phone, out System.DateOnly BirthDate, out int Age, out string! JobTitle, out Phoney.Modules.AddressProfile! Address, out string? NationalId) -> void
+Phoney.Modules.PersonProfile.Email.get -> string!
+Phoney.Modules.PersonProfile.Email.init -> void
+Phoney.Modules.PersonProfile.Equals(Phoney.Modules.PersonProfile? other) -> bool
+Phoney.Modules.PersonProfile.FirstName.get -> string!
+Phoney.Modules.PersonProfile.FirstName.init -> void
+Phoney.Modules.PersonProfile.FullName.get -> string!
+Phoney.Modules.PersonProfile.FullName.init -> void
+Phoney.Modules.PersonProfile.JobTitle.get -> string!
+Phoney.Modules.PersonProfile.JobTitle.init -> void
+Phoney.Modules.PersonProfile.LastName.get -> string!
+Phoney.Modules.PersonProfile.LastName.init -> void
+Phoney.Modules.PersonProfile.NationalId.get -> string?
+Phoney.Modules.PersonProfile.NationalId.init -> void
+Phoney.Modules.PersonProfile.PersonProfile(Phoney.Modules.Sex Sex, string! FirstName, string! LastName, string! FullName, string! Email, string! Username, string! Phone, System.DateOnly BirthDate, int Age, string! JobTitle, Phoney.Modules.AddressProfile! Address, string? NationalId = null) -> void
+Phoney.Modules.PersonProfile.Phone.get -> string!
+Phoney.Modules.PersonProfile.Phone.init -> void
+Phoney.Modules.PersonProfile.Sex.get -> Phoney.Modules.Sex
+Phoney.Modules.PersonProfile.Sex.init -> void
+Phoney.Modules.PersonProfile.Username.get -> string!
+Phoney.Modules.PersonProfile.Username.init -> void
+Phoney.Modules.PhoneModule
+Phoney.Modules.PhoneModule.Imei() -> string!
+Phoney.Modules.PhoneModule.Number(Phoney.Modules.PhoneStyle style = Phoney.Modules.PhoneStyle.Human) -> string!
+Phoney.Modules.PhoneStyle
+Phoney.Modules.PhoneStyle.Human = 0 -> Phoney.Modules.PhoneStyle
+Phoney.Modules.PhoneStyle.International = 2 -> Phoney.Modules.PhoneStyle
+Phoney.Modules.PhoneStyle.Mobile = 3 -> Phoney.Modules.PhoneStyle
+Phoney.Modules.PhoneStyle.National = 1 -> Phoney.Modules.PhoneStyle
+Phoney.Modules.RgbColor
+Phoney.Modules.RgbColor.Alpha.get -> double?
+Phoney.Modules.RgbColor.Alpha.init -> void
+Phoney.Modules.RgbColor.B.get -> byte
+Phoney.Modules.RgbColor.B.init -> void
+Phoney.Modules.RgbColor.Deconstruct(out byte R, out byte G, out byte B, out double? Alpha) -> void
+Phoney.Modules.RgbColor.Equals(Phoney.Modules.RgbColor other) -> bool
+Phoney.Modules.RgbColor.G.get -> byte
+Phoney.Modules.RgbColor.G.init -> void
+Phoney.Modules.RgbColor.R.get -> byte
+Phoney.Modules.RgbColor.R.init -> void
+Phoney.Modules.RgbColor.RgbColor() -> void
+Phoney.Modules.RgbColor.RgbColor(byte R, byte G, byte B, double? Alpha = null) -> void
+Phoney.Modules.RgbColor.ToCss() -> string!
+Phoney.Modules.RgbColor.ToHex() -> string!
+Phoney.Modules.ScienceModule
+Phoney.Modules.ScienceModule.ChemicalElement() -> Phoney.Modules.ChemicalElement
+Phoney.Modules.ScienceModule.Unit() -> Phoney.Modules.Unit
+Phoney.Modules.Sex
+Phoney.Modules.Sex.Female = 0 -> Phoney.Modules.Sex
+Phoney.Modules.Sex.Male = 1 -> Phoney.Modules.Sex
+Phoney.Modules.StringModule
+Phoney.Modules.StringModule.Alpha(int length = 1, Phoney.Modules.Casing casing = Phoney.Modules.Casing.Mixed, string? exclude = null) -> string!
+Phoney.Modules.StringModule.AlphaNumeric(int length = 1, Phoney.Modules.Casing casing = Phoney.Modules.Casing.Mixed, string? exclude = null) -> string!
+Phoney.Modules.StringModule.Binary(int length = 1, string! prefix = "0b") -> string!
+Phoney.Modules.StringModule.FromCharacters(string! characters, int length = 1) -> string!
+Phoney.Modules.StringModule.Hexadecimal(int length = 1, Phoney.Modules.Casing casing = Phoney.Modules.Casing.Mixed, string! prefix = "0x") -> string!
+Phoney.Modules.StringModule.NanoId(int length = 21) -> string!
+Phoney.Modules.StringModule.Numeric(int length = 1, bool allowLeadingZeros = true, string? exclude = null) -> string!
+Phoney.Modules.StringModule.Octal(int length = 1, string! prefix = "0o") -> string!
+Phoney.Modules.StringModule.Sample(int length = 10) -> string!
+Phoney.Modules.StringModule.Symbol(int length = 1) -> string!
+Phoney.Modules.StringModule.Ulid(System.DateTimeOffset? timestamp = null) -> string!
+Phoney.Modules.StringModule.Uuid() -> string!
+Phoney.Modules.StringModule.UuidV7(System.DateTimeOffset? timestamp = null) -> string!
+Phoney.Modules.SystemModule
+Phoney.Modules.SystemModule.CommonFileExt() -> string!
+Phoney.Modules.SystemModule.CommonFileName(string? extension = null) -> string!
+Phoney.Modules.SystemModule.CommonFileType() -> string!
+Phoney.Modules.SystemModule.Cron(bool includeYear = false, bool includeNonStandard = false) -> string!
+Phoney.Modules.SystemModule.DirectoryPath() -> string!
+Phoney.Modules.SystemModule.FileExt(string? mimeType = null) -> string!
+Phoney.Modules.SystemModule.FileName(int extensionCount = 1) -> string!
+Phoney.Modules.SystemModule.FilePath() -> string!
+Phoney.Modules.SystemModule.FileType() -> string!
+Phoney.Modules.SystemModule.MimeType() -> string!
+Phoney.Modules.SystemModule.NetworkInterface() -> string!
+Phoney.Modules.SystemModule.Semver() -> string!
+Phoney.Modules.Unit
+Phoney.Modules.Unit.Deconstruct(out string! Name, out string! Symbol) -> void
+Phoney.Modules.Unit.Equals(Phoney.Modules.Unit other) -> bool
+Phoney.Modules.Unit.Name.get -> string!
+Phoney.Modules.Unit.Name.init -> void
+Phoney.Modules.Unit.Symbol.get -> string!
+Phoney.Modules.Unit.Symbol.init -> void
+Phoney.Modules.Unit.Unit() -> void
+Phoney.Modules.Unit.Unit(string! Name, string! Symbol) -> void
+Phoney.Modules.VehicleModule
+Phoney.Modules.VehicleModule.Bicycle() -> string!
+Phoney.Modules.VehicleModule.Color() -> string!
+Phoney.Modules.VehicleModule.Fuel() -> string!
+Phoney.Modules.VehicleModule.Manufacturer() -> string!
+Phoney.Modules.VehicleModule.Model() -> string!
+Phoney.Modules.VehicleModule.Type() -> string!
+Phoney.Modules.VehicleModule.Vehicle() -> string!
+Phoney.Modules.VehicleModule.Vin() -> string!
+Phoney.Modules.VehicleModule.Vrm() -> string!
+Phoney.Modules.WordLengthStrategy
+Phoney.Modules.WordLengthStrategy.AnyLength = 4 -> Phoney.Modules.WordLengthStrategy
+Phoney.Modules.WordLengthStrategy.Closest = 1 -> Phoney.Modules.WordLengthStrategy
+Phoney.Modules.WordLengthStrategy.Fail = 0 -> Phoney.Modules.WordLengthStrategy
+Phoney.Modules.WordLengthStrategy.Longest = 3 -> Phoney.Modules.WordLengthStrategy
+Phoney.Modules.WordLengthStrategy.Shortest = 2 -> Phoney.Modules.WordLengthStrategy
+Phoney.Modules.WordModule
+Phoney.Modules.WordModule.Adjective(int? minLength = null, int? maxLength = null, Phoney.Modules.WordLengthStrategy strategy = Phoney.Modules.WordLengthStrategy.Fail) -> string!
+Phoney.Modules.WordModule.Adverb(int? minLength = null, int? maxLength = null, Phoney.Modules.WordLengthStrategy strategy = Phoney.Modules.WordLengthStrategy.Fail) -> string!
+Phoney.Modules.WordModule.Conjunction(int? minLength = null, int? maxLength = null, Phoney.Modules.WordLengthStrategy strategy = Phoney.Modules.WordLengthStrategy.Fail) -> string!
+Phoney.Modules.WordModule.Interjection(int? minLength = null, int? maxLength = null, Phoney.Modules.WordLengthStrategy strategy = Phoney.Modules.WordLengthStrategy.Fail) -> string!
+Phoney.Modules.WordModule.Noun(int? minLength = null, int? maxLength = null, Phoney.Modules.WordLengthStrategy strategy = Phoney.Modules.WordLengthStrategy.Fail) -> string!
+Phoney.Modules.WordModule.Preposition(int? minLength = null, int? maxLength = null, Phoney.Modules.WordLengthStrategy strategy = Phoney.Modules.WordLengthStrategy.Fail) -> string!
+Phoney.Modules.WordModule.Sample(int? minLength = null, int? maxLength = null, Phoney.Modules.WordLengthStrategy strategy = Phoney.Modules.WordLengthStrategy.Fail) -> string!
+Phoney.Modules.WordModule.Verb(int? minLength = null, int? maxLength = null, Phoney.Modules.WordLengthStrategy strategy = Phoney.Modules.WordLengthStrategy.Fail) -> string!
+Phoney.Modules.WordModule.Words(int? count = null) -> string!
+Phoney.NationalIdKind
+Phoney.NationalIdKind.Company = 1 -> Phoney.NationalIdKind
+Phoney.NationalIdKind.Person = 0 -> Phoney.NationalIdKind
+Phoney.NationalIdKind.Vat = 2 -> Phoney.NationalIdKind
+Phoney.NationalIdRequest
+Phoney.NationalIdRequest.BirthDate.get -> System.DateOnly
+Phoney.NationalIdRequest.BirthDate.init -> void
+Phoney.NationalIdRequest.Deconstruct(out System.DateOnly BirthDate, out Phoney.Modules.Sex Sex, out bool Formatted) -> void
+Phoney.NationalIdRequest.Equals(Phoney.NationalIdRequest other) -> bool
+Phoney.NationalIdRequest.Formatted.get -> bool
+Phoney.NationalIdRequest.Formatted.init -> void
+Phoney.NationalIdRequest.NationalIdRequest() -> void
+Phoney.NationalIdRequest.NationalIdRequest(System.DateOnly BirthDate, Phoney.Modules.Sex Sex, bool Formatted) -> void
+Phoney.NationalIdRequest.Sex.get -> Phoney.Modules.Sex
+Phoney.NationalIdRequest.Sex.init -> void
+Phoney.NationalIds
+Phoney.NationalIdScheme
+Phoney.NationalIdScheme.Country.get -> string!
+Phoney.NationalIdScheme.Kind.get -> Phoney.NationalIdKind
+Phoney.NationalIdScheme.NationalIdScheme(string! country, Phoney.NationalIdKind kind) -> void
+Phoney.ObjectGenerator<T>
+Phoney.ObjectGenerator<T>.AfterCreate(System.Action<Phoney.Faker!, T>! action) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.Boundary<TValue>(System.Linq.Expressions.Expression<System.Func<T, TValue>!>! member) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.BoundaryCases() -> System.Collections.Generic.IReadOnlyList<Phoney.ConstraintCase<T>!>!
+Phoney.ObjectGenerator<T>.Check(System.Action<T>! property, int count = 100, int maxShrinks = 1000) -> void
+Phoney.ObjectGenerator<T>.Check(System.Func<T, bool>! property, int count = 100, int maxShrinks = 1000) -> void
+Phoney.ObjectGenerator<T>.CheckAsync(System.Func<T, System.Threading.Tasks.Task!>! property, int count = 100, int maxShrinks = 1000, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Phoney.ObjectGenerator<T>.CollectionSize(int min, int max) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.CreateWith(System.Func<Phoney.Faker!, T>! factory) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.Cycle<TValue>(System.Linq.Expressions.Expression<System.Func<T, TValue>!>! member, System.Collections.Generic.IReadOnlyList<TValue>! values) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.Generate() -> T
+Phoney.ObjectGenerator<T>.Generate(int count) -> System.Collections.Generic.List<T>!
+Phoney.ObjectGenerator<T>.Generate(int min, int max) -> System.Collections.Generic.List<T>!
+Phoney.ObjectGenerator<T>.GenerateFor(string! key) -> T
+Phoney.ObjectGenerator<T>.GenerateHistory(int count = 1) -> System.Collections.Generic.IReadOnlyList<Phoney.History<T>!>!
+Phoney.ObjectGenerator<T>.GenerateParallel(int count) -> T[]!
+Phoney.ObjectGenerator<T>.Ignore<TValue>(System.Linq.Expressions.Expression<System.Func<T, TValue>!>! member) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.Invalid<TValue>(System.Linq.Expressions.Expression<System.Func<T, TValue>!>! member) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.InvalidCases() -> System.Collections.Generic.IReadOnlyList<Phoney.ConstraintCase<T>!>!
+Phoney.ObjectGenerator<T>.Keyed(string! key) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.Lifecycle<TState>(System.Linq.Expressions.Expression<System.Func<T, TState>!>! member, System.Func<Phoney.LifecycleBuilder<T, TState>!, Phoney.LifecycleBuilder<T, TState>!>! lifecycle) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.Locale(string! locale) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.MaxCollectionSize(int max) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.MaxDepth(int depth) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.Member<TValue>(System.Linq.Expressions.Expression<System.Func<T, TValue>!>! member, System.Func<Phoney.MemberRules<T, TValue>, Phoney.MemberRules<T, TValue>>! rules) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.MinCollectionSize(int min) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.NullProbability(double probability) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.ObjectGenerator(Phoney.Generation.FakeModel<T>! model) -> void
+Phoney.ObjectGenerator<T>.Populate(System.Collections.Generic.IEnumerable<T>! instances, Phoney.PopulateMode mode = Phoney.PopulateMode.MissingOnly) -> System.Collections.Generic.List<T>!
+Phoney.ObjectGenerator<T>.Populate(T instance, Phoney.PopulateMode mode = Phoney.PopulateMode.MissingOnly) -> T
+Phoney.ObjectGenerator<T>.Pseudonymize(System.Collections.Generic.IEnumerable<T>! instances, System.Func<T, string!>! keyOf) -> System.Collections.Generic.List<T>!
+Phoney.ObjectGenerator<T>.Pseudonymize(T instance, System.Func<T, string!>! keyOf) -> T
+Phoney.ObjectGenerator<T>.ReferenceDate(System.DateTimeOffset referenceDate) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.Seed(long seed) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.Sequence<TValue>(System.Linq.Expressions.Expression<System.Func<T, TValue>!>! member, System.Func<long, TValue>! factory) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.Stream() -> System.Collections.Generic.IEnumerable<T>!
+Phoney.ObjectGenerator<T>.Strict(bool strict = true) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.Subtype<TBase, T1, T2, T3, T4>() -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.Subtype<TBase, T1, T2, T3>() -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.Subtype<TBase, T1, T2>() -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.Subtype<TBase, T1>() -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.Subtype<TBase>(params System.Type![]! subtypes) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.TimeProvider(System.TimeProvider! timeProvider) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.Unique<TValue>(System.Linq.Expressions.Expression<System.Func<T, TValue>!>! member, int maxAttempts = 1000) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.ValidateObjects(bool enabled = true) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.VerifyRules(bool verify = true) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.Where(System.Func<T, bool>! predicate, int maxAttempts = 1000) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.Where<TValue>(System.Linq.Expressions.Expression<System.Func<T, TValue>!>! member, System.Func<TValue, bool>! predicate, int maxAttempts = 1000) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.With<TValue, TGenerated>(System.Linq.Expressions.Expression<System.Func<T, TValue>!>! member, Phoney.ObjectGenerator<TGenerated>! generator) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.With<TValue>(System.Linq.Expressions.Expression<System.Func<T, TValue>!>! member, System.Func<Phoney.Faker!, T, TValue>! factory) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.With<TValue>(System.Linq.Expressions.Expression<System.Func<T, TValue>!>! member, System.Func<Phoney.Faker!, TValue>! factory) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.With<TValue>(System.Linq.Expressions.Expression<System.Func<T, TValue>!>! member, TValue value) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.WithBackReferences(bool enabled = true) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.WithCausalTimelines(bool enabled = true) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.WithConvention<TValue>(System.Func<string!, bool>! nameMatches, System.Func<Phoney.Faker!, TValue>! factory) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.WithEveryMemberOfType<TValue>(System.Func<Phoney.Faker!, TValue>! factory) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.WithEveryMemberOfType<TValue>(TValue value) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.WithFeed(Phoney.DataFeed! feed, Phoney.FeedOrder order = Phoney.FeedOrder.InOrder, bool ignoreUnknownColumns = false) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.WithGeneratorFor<TBase, TGenerated>(Phoney.ObjectGenerator<TGenerated>! generator) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.WithGeneratorFor<TNested>(Phoney.ObjectGenerator<TNested>! generator) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.WithNameConventions(bool useConventions = true) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.WithNormalDistribution<TNumber>(System.Linq.Expressions.Expression<System.Func<T, TNumber>!>! member, double mean, double standardDeviation, double? min = null, double? max = null, int? decimals = null) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.WithNormalDistribution<TNumber>(System.Linq.Expressions.Expression<System.Func<T, TNumber?>!>! member, double mean, double standardDeviation, double? min = null, double? max = null, int? decimals = null) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.WithOneOf<TSource, TValue>(System.Linq.Expressions.Expression<System.Func<T, TValue>!>! member, System.Collections.Generic.IReadOnlyList<TSource>! source, System.Func<TSource, TValue>! select) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.WithOneOf<TSource, TValue>(System.Linq.Expressions.Expression<System.Func<T, TValue>!>! member, System.Collections.Generic.IReadOnlyList<TSource>! source, System.Func<TSource, TValue>! select, System.Func<TSource, double>! weight) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.WithOneOf<TValue>(System.Linq.Expressions.Expression<System.Func<T, TValue>!>! member, params (TValue Value, double Weight)[]! choices) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.WithOneOf<TValue>(System.Linq.Expressions.Expression<System.Func<T, TValue>!>! member, System.Collections.Generic.IReadOnlyList<TValue>! values) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.WithOneOf<TValue>(System.Linq.Expressions.Expression<System.Func<T, TValue>!>! member, System.Collections.Generic.IReadOnlyList<TValue>! values, System.Collections.Generic.IReadOnlyList<double>! weights) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.WithParameterDefaults(bool enabled = true) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.WithParentKey<TKey>(System.Linq.Expressions.Expression<System.Func<T, TKey>!>! foreignKey, System.Func<T, TKey>! key) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.WithParentKey<TParent, TKey>(System.Linq.Expressions.Expression<System.Func<T, TKey>!>! foreignKey, System.Func<TParent, TKey>! key) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.WithSubsetOf<TValue>(System.Linq.Expressions.Expression<System.Func<T, System.Collections.Generic.HashSet<TValue>!>!>! member, System.Collections.Generic.IReadOnlyList<TValue>! values, Phoney.SubsetSize size) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.WithSubsetOf<TValue>(System.Linq.Expressions.Expression<System.Func<T, System.Collections.Generic.HashSet<TValue>!>!>! member, System.Collections.Generic.IReadOnlyList<TValue>! values, System.Collections.Generic.IReadOnlyList<double>! weights, Phoney.SubsetSize size) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.WithSubsetOf<TValue>(System.Linq.Expressions.Expression<System.Func<T, System.Collections.Generic.IEnumerable<TValue>!>!>! member, System.Collections.Generic.IReadOnlyList<TValue>! values, Phoney.SubsetSize size) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.WithSubsetOf<TValue>(System.Linq.Expressions.Expression<System.Func<T, System.Collections.Generic.IEnumerable<TValue>!>!>! member, System.Collections.Generic.IReadOnlyList<TValue>! values, System.Collections.Generic.IReadOnlyList<double>! weights, Phoney.SubsetSize size) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.WithSubsetOf<TValue>(System.Linq.Expressions.Expression<System.Func<T, System.Collections.Generic.ISet<TValue>!>!>! member, System.Collections.Generic.IReadOnlyList<TValue>! values, Phoney.SubsetSize size) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.WithSubsetOf<TValue>(System.Linq.Expressions.Expression<System.Func<T, System.Collections.Generic.ISet<TValue>!>!>! member, System.Collections.Generic.IReadOnlyList<TValue>! values, System.Collections.Generic.IReadOnlyList<double>! weights, Phoney.SubsetSize size) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.WithSubsetOf<TValue>(System.Linq.Expressions.Expression<System.Func<T, TValue[]!>!>! member, System.Collections.Generic.IReadOnlyList<TValue>! values, Phoney.SubsetSize size) -> Phoney.ObjectGenerator<T>!
+Phoney.ObjectGenerator<T>.WithSubsetOf<TValue>(System.Linq.Expressions.Expression<System.Func<T, TValue[]!>!>! member, System.Collections.Generic.IReadOnlyList<TValue>! values, System.Collections.Generic.IReadOnlyList<double>! weights, Phoney.SubsetSize size) -> Phoney.ObjectGenerator<T>!
+Phoney.PhoneyDataException
+Phoney.PhoneyDataException.PhoneyDataException(string! message) -> void
+Phoney.PhoneyDataException.PhoneyDataException(string! message, System.Exception! innerException) -> void
+Phoney.PhoneyDataUnavailableException
+Phoney.PhoneyDataUnavailableException.PhoneyDataUnavailableException(string! message) -> void
+Phoney.PopulateMode
+Phoney.PopulateMode.All = 1 -> Phoney.PopulateMode
+Phoney.PopulateMode.MissingOnly = 0 -> Phoney.PopulateMode
+Phoney.SeededRandom
+Phoney.SeededRandom.Bool(double probability = 0.5) -> bool
+Phoney.SeededRandom.Bytes(System.Span<byte> buffer) -> void
+Phoney.SeededRandom.Decimal(decimal min = 0, decimal max = 1) -> decimal
+Phoney.SeededRandom.Digit() -> char
+Phoney.SeededRandom.Double() -> double
+Phoney.SeededRandom.Double(double min, double max) -> double
+Phoney.SeededRandom.Element<T>(System.Collections.Generic.IEnumerable<T>! items) -> T
+Phoney.SeededRandom.Element<T>(System.Collections.Generic.IEnumerable<T>! items, System.Collections.Generic.IComparer<T>! comparer) -> T
+Phoney.SeededRandom.Element<T>(System.Collections.Generic.IReadOnlyList<T>! items) -> T
+Phoney.SeededRandom.Element<T>(System.ReadOnlySpan<T> items) -> T
+Phoney.SeededRandom.Elements<T>(System.Collections.Generic.IReadOnlyList<T>! items, int count) -> T[]!
+Phoney.SeededRandom.Enum<TEnum>() -> TEnum
+Phoney.SeededRandom.Guid() -> System.Guid
+Phoney.SeededRandom.Index(int count) -> int
+Phoney.SeededRandom.Int(int min = 0, int max = 2147483647) -> int
+Phoney.SeededRandom.Letter(bool upper = false) -> char
+Phoney.SeededRandom.Long(long min = 0, long max = 9223372036854775807) -> long
+Phoney.SeededRandom.NextUInt64() -> ulong
+Phoney.SeededRandom.Normal(double mean = 0, double standardDeviation = 1) -> double
+Phoney.SeededRandom.ReplaceSymbols(string! pattern) -> string!
+Phoney.SeededRandom.Reseed(long seed) -> void
+Phoney.SeededRandom.Seed.get -> long
+Phoney.SeededRandom.SeededRandom() -> void
+Phoney.SeededRandom.SeededRandom(long seed) -> void
+Phoney.SeededRandom.Shuffle<T>(System.Span<T> items) -> void
+Phoney.SeededRandom.Shuffled<T>(System.Collections.Generic.IEnumerable<T>! items) -> T[]!
+Phoney.SeededRandom.Shuffled<T>(System.Collections.Generic.IEnumerable<T>! items, System.Collections.Generic.IComparer<T>! comparer) -> T[]!
+Phoney.SeededRandom.ULong(ulong min = 0, ulong max = 18446744073709551615) -> ulong
+Phoney.SeededRandom.Weighted<T>(params (T Value, double Weight)[]! items) -> T
+Phoney.SeededRandom.WeightedIndex(System.ReadOnlySpan<double> cumulativeWeights) -> int
+Phoney.SeededRandom.WeightedIndex(System.ReadOnlySpan<int> cumulativeWeights) -> int
+Phoney.StepCheck<TState>
+Phoney.StepCheck<TState>.Check(int runs = 100, int maxSteps = 50, int maxShrinks = 1000) -> void
+Phoney.StepCheck<TState>.CheckAsync(int runs = 100, int maxSteps = 50, int maxShrinks = 1000, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Phoney.StepCheck<TState>.Invariant(System.Action<TState>! invariant, string? description = null) -> Phoney.StepCheck<TState>!
+Phoney.StepCheck<TState>.Invariant(System.Func<TState, bool>! invariant, string? description = null) -> Phoney.StepCheck<TState>!
+Phoney.StepCheck<TState>.Invariant(System.Func<TState, System.Threading.Tasks.Task!>! invariant, string? description = null) -> Phoney.StepCheck<TState>!
+Phoney.StepCheck<TState>.Locale(string! locale) -> Phoney.StepCheck<TState>!
+Phoney.StepCheck<TState>.ReferenceDate(System.DateTimeOffset referenceDate) -> Phoney.StepCheck<TState>!
+Phoney.StepCheck<TState>.Seed(long seed) -> Phoney.StepCheck<TState>!
+Phoney.StepCheck<TState>.Step(string! name, System.Action<TState>! apply, System.Func<TState, bool>? when = null) -> Phoney.StepCheck<TState>!
+Phoney.StepCheck<TState>.Step(string! name, System.Func<TState, System.Threading.Tasks.Task!>! apply, System.Func<TState, bool>? when = null) -> Phoney.StepCheck<TState>!
+Phoney.StepCheck<TState>.Step<TArg>(string! name, Phoney.ObjectGenerator<TArg>! argument, System.Action<TState, TArg>! apply, System.Func<TState, bool>? when = null) -> Phoney.StepCheck<TState>!
+Phoney.StepCheck<TState>.Step<TArg>(string! name, Phoney.ObjectGenerator<TArg>! argument, System.Func<TState, TArg, System.Threading.Tasks.Task!>! apply, System.Func<TState, bool>? when = null) -> Phoney.StepCheck<TState>!
+Phoney.StepCheck<TState>.Step<TArg>(string! name, System.Func<Phoney.Faker!, TArg>! argument, System.Action<TState, TArg>! apply, System.Func<TState, bool>? when = null) -> Phoney.StepCheck<TState>!
+Phoney.StepCheck<TState>.Step<TArg>(string! name, System.Func<Phoney.Faker!, TArg>! argument, System.Func<TState, TArg, System.Threading.Tasks.Task!>! apply, System.Func<TState, bool>? when = null) -> Phoney.StepCheck<TState>!
+Phoney.StepCheck<TState>.Step<TArg>(string! name, System.Func<Phoney.Faker!, TState, TArg>! argument, System.Action<TState, TArg>! apply, System.Func<TState, bool>? when = null) -> Phoney.StepCheck<TState>!
+Phoney.StepCheck<TState>.Step<TArg>(string! name, System.Func<Phoney.Faker!, TState, TArg>! argument, System.Func<TState, TArg, System.Threading.Tasks.Task!>! apply, System.Func<TState, bool>? when = null) -> Phoney.StepCheck<TState>!
+Phoney.StepRun<TState>
+Phoney.StepRun<TState>.FailedAt.get -> int?
+Phoney.StepRun<TState>.State.get -> TState
+Phoney.StepRun<TState>.Steps.get -> System.Collections.Generic.IReadOnlyList<Phoney.TakenStep>!
+Phoney.SubsetSize
+Phoney.SubsetSize.Equals(Phoney.SubsetSize other) -> bool
+Phoney.SubsetSize.Max.get -> int
+Phoney.SubsetSize.Min.get -> int
+Phoney.SubsetSize.SubsetSize() -> void
+Phoney.SubsetSize.SubsetSize(int min, int max) -> void
+Phoney.TakenStep
+Phoney.TakenStep.Argument.get -> object?
+Phoney.TakenStep.Equals(Phoney.TakenStep other) -> bool
+Phoney.TakenStep.HasArgument.get -> bool
+Phoney.TakenStep.Name.get -> string!
+Phoney.TakenStep.TakenStep() -> void
+Phoney.Templates.TemplateArgs
+Phoney.Templates.TemplateArgs.Bool(int index, string? option = null) -> bool?
+Phoney.Templates.TemplateArgs.Characters(int index, string! option) -> string?
+Phoney.Templates.TemplateArgs.Count.get -> int
+Phoney.Templates.TemplateArgs.Double(int index, string? option = null) -> double?
+Phoney.Templates.TemplateArgs.Int(int index, string? option = null) -> int?
+Phoney.Templates.TemplateArgs.IsOptions(int index) -> bool
+Phoney.Templates.TemplateArgs.String(int index, string! option, string? fallback) -> string?
+Phoney.Templates.TemplateArgs.String(int index, string? fallback = null) -> string?
+Phoney.Templates.TemplateArgs.Strings(int index) -> string![]!
+Phoney.Templates.TemplateFunction
+Phoney.Templates.TemplateFunctions
+Phoney.Transition
+Phoney.Transition.At.get -> System.DateTimeOffset
+Phoney.Transition.From.get -> object?
+Phoney.Transition.Member.get -> string!
+Phoney.Transition.Owner.get -> object!
+Phoney.Transition.Path.get -> string!
+Phoney.Transition.To.get -> object?
+Phoney.Transition<TState>
+Phoney.Transition<TState>.<Clone>$() -> Phoney.Transition<TState>!
+Phoney.Transition<TState>.At.get -> System.DateTimeOffset
+Phoney.Transition<TState>.At.init -> void
+Phoney.Transition<TState>.Deconstruct(out string! Member, out string! Path, out object! Owner, out TState From, out TState To, out System.DateTimeOffset At) -> void
+Phoney.Transition<TState>.Equals(Phoney.Transition<TState>? other) -> bool
+Phoney.Transition<TState>.From.get -> TState
+Phoney.Transition<TState>.From.init -> void
+Phoney.Transition<TState>.Member.get -> string!
+Phoney.Transition<TState>.Member.init -> void
+Phoney.Transition<TState>.Owner.get -> object!
+Phoney.Transition<TState>.Owner.init -> void
+Phoney.Transition<TState>.Path.get -> string!
+Phoney.Transition<TState>.Path.init -> void
+Phoney.Transition<TState>.To.get -> TState
+Phoney.Transition<TState>.To.init -> void
+Phoney.Transition<TState>.Transition(string! Member, string! Path, object! Owner, TState From, TState To, System.DateTimeOffset At) -> void
+static Phoney.ConstraintCase<T>.operator !=(Phoney.ConstraintCase<T>? left, Phoney.ConstraintCase<T>? right) -> bool
+static Phoney.ConstraintCase<T>.operator ==(Phoney.ConstraintCase<T>? left, Phoney.ConstraintCase<T>? right) -> bool
+static Phoney.DataExport.ToCsv<T>(this Phoney.ObjectGenerator<T>! generator, int count, char delimiter = ',', System.Collections.Generic.IEnumerable<string!>? columns = null) -> string!
+static Phoney.DataExport.ToJson<T>(this Phoney.ObjectGenerator<T>! generator, int count, bool indented = true, System.Collections.Generic.IEnumerable<string!>? columns = null) -> string!
+static Phoney.DataExport.WriteCsv<T>(this Phoney.ObjectGenerator<T>! generator, System.IO.TextWriter! writer, int count, char delimiter = ',', System.Collections.Generic.IEnumerable<string!>? columns = null) -> void
+static Phoney.DataExport.WriteCsvFile<T>(this Phoney.ObjectGenerator<T>! generator, string! path, int count, char delimiter = ',', System.Collections.Generic.IEnumerable<string!>? columns = null) -> void
+static Phoney.DataExport.WriteJson<T>(this Phoney.ObjectGenerator<T>! generator, System.IO.Stream! utf8Stream, int count, bool indented = true, System.Collections.Generic.IEnumerable<string!>? columns = null) -> void
+static Phoney.DataExport.WriteJsonFile<T>(this Phoney.ObjectGenerator<T>! generator, string! path, int count, bool indented = true, System.Collections.Generic.IEnumerable<string!>? columns = null) -> void
+static Phoney.DataFeed.FromCsv(string! csv, char delimiter = ',') -> Phoney.DataFeed!
+static Phoney.DataFeed.FromCsvFile(string! path, char delimiter = ',') -> Phoney.DataFeed!
+static Phoney.DataFeed.FromJson(string! json) -> Phoney.DataFeed!
+static Phoney.DataFeed.FromJsonFile(string! path) -> Phoney.DataFeed!
+static Phoney.Fake.Airline.get -> Phoney.Modules.AirlineModule!
+static Phoney.Fake.Animal.get -> Phoney.Modules.AnimalModule!
+static Phoney.Fake.Arguments(System.Collections.Generic.IEnumerable<Phoney.Generation.FakeArgument!>! arguments) -> Phoney.Generation.ArgumentGenerator!
+static Phoney.Fake.Arguments(System.Reflection.MethodBase! method) -> Phoney.Generation.ArgumentGenerator!
+static Phoney.Fake.Book.get -> Phoney.Modules.BookModule!
+static Phoney.Fake.Check<T1, T2, T3, T4>(System.Action<T1, T2, T3, T4>! property, int count = 100, int maxShrinks = 1000) -> void
+static Phoney.Fake.Check<T1, T2, T3, T4>(System.Func<T1, T2, T3, T4, bool>! property, int count = 100, int maxShrinks = 1000) -> void
+static Phoney.Fake.Check<T1, T2, T3>(System.Action<T1, T2, T3>! property, int count = 100, int maxShrinks = 1000) -> void
+static Phoney.Fake.Check<T1, T2, T3>(System.Func<T1, T2, T3, bool>! property, int count = 100, int maxShrinks = 1000) -> void
+static Phoney.Fake.Check<T1, T2>(System.Action<T1, T2>! property, int count = 100, int maxShrinks = 1000) -> void
+static Phoney.Fake.Check<T1, T2>(System.Func<T1, T2, bool>! property, int count = 100, int maxShrinks = 1000) -> void
+static Phoney.Fake.Check<T1>(System.Action<T1>! property, int count = 100, int maxShrinks = 1000) -> void
+static Phoney.Fake.Check<T1>(System.Func<T1, bool>! property, int count = 100, int maxShrinks = 1000) -> void
+static Phoney.Fake.CheckAsync<T1, T2, T3, T4>(System.Func<T1, T2, T3, T4, System.Threading.Tasks.Task!>! property, int count = 100, int maxShrinks = 1000, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+static Phoney.Fake.CheckAsync<T1, T2, T3>(System.Func<T1, T2, T3, System.Threading.Tasks.Task!>! property, int count = 100, int maxShrinks = 1000, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+static Phoney.Fake.CheckAsync<T1, T2>(System.Func<T1, T2, System.Threading.Tasks.Task!>! property, int count = 100, int maxShrinks = 1000, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+static Phoney.Fake.CheckAsync<T1>(System.Func<T1, System.Threading.Tasks.Task!>! property, int count = 100, int maxShrinks = 1000, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+static Phoney.Fake.Color.get -> Phoney.Modules.ColorModule!
+static Phoney.Fake.Commerce.get -> Phoney.Modules.CommerceModule!
+static Phoney.Fake.Company.get -> Phoney.Modules.CompanyModule!
+static Phoney.Fake.Conventions.get -> Phoney.Generation.FakeConventions!
+static Phoney.Fake.Database.get -> Phoney.Modules.DatabaseModule!
+static Phoney.Fake.Date.get -> Phoney.Modules.DateModule!
+static Phoney.Fake.Defaults.get -> Phoney.Generation.FakeDefaults!
+static Phoney.Fake.Faker.get -> Phoney.Faker!
+static Phoney.Fake.Finance.get -> Phoney.Modules.FinanceModule!
+static Phoney.Fake.Food.get -> Phoney.Modules.FoodModule!
+static Phoney.Fake.For<T>() -> Phoney.ObjectGenerator<T>!
+static Phoney.Fake.ForGenerated<T>() -> Phoney.ObjectGenerator<T>!
+static Phoney.Fake.Fork(long index) -> System.IDisposable!
+static Phoney.Fake.ForKey(string! key, string? locale = null) -> System.IDisposable!
+static Phoney.Fake.Generators.get -> Phoney.Generation.FakeGenerators!
+static Phoney.Fake.Git.get -> Phoney.Modules.GitModule!
+static Phoney.Fake.Hacker.get -> Phoney.Modules.HackerModule!
+static Phoney.Fake.Helpers.get -> Phoney.Modules.HelpersModule!
+static Phoney.Fake.Image.get -> Phoney.Modules.ImageModule!
+static Phoney.Fake.Internet.get -> Phoney.Modules.InternetModule!
+static Phoney.Fake.IsSeeded.get -> bool
+static Phoney.Fake.Keyed(string! key) -> Phoney.Faker!
+static Phoney.Fake.Locale.get -> string!
+static Phoney.Fake.Locale.set -> void
+static Phoney.Fake.Location.get -> Phoney.Modules.LocationModule!
+static Phoney.Fake.Lorem.get -> Phoney.Modules.LoremModule!
+static Phoney.Fake.Many(System.Type! type, int count) -> System.Collections.Generic.List<object!>!
+static Phoney.Fake.Many<T>(int count) -> System.Collections.Generic.List<T>!
+static Phoney.Fake.Many<T>(int min, int max) -> System.Collections.Generic.List<T>!
+static Phoney.Fake.Music.get -> Phoney.Modules.MusicModule!
+static Phoney.Fake.NationalId.get -> Phoney.Modules.NationalIdModule!
+static Phoney.Fake.Number.get -> Phoney.Modules.NumberModule!
+static Phoney.Fake.One(System.Type! type) -> object!
+static Phoney.Fake.One<T>() -> T
+static Phoney.Fake.Parse(string! template) -> string!
+static Phoney.Fake.Person.get -> Phoney.Modules.PersonModule!
+static Phoney.Fake.Phone.get -> Phoney.Modules.PhoneModule!
+static Phoney.Fake.Populate<T>(T instance, Phoney.PopulateMode mode = Phoney.PopulateMode.MissingOnly) -> T
+static Phoney.Fake.Random.get -> Phoney.SeededRandom!
+static Phoney.Fake.Science.get -> Phoney.Modules.ScienceModule!
+static Phoney.Fake.Seed(long? seed) -> void
+static Phoney.Fake.Seeded(long seed, string? locale = null) -> System.IDisposable!
+static Phoney.Fake.Steps<TState>(System.Func<TState>! create) -> Phoney.StepCheck<TState>!
+static Phoney.Fake.String.get -> Phoney.Modules.StringModule!
+static Phoney.Fake.Subtypes.get -> Phoney.Generation.FakeSubtypes!
+static Phoney.Fake.System.get -> Phoney.Modules.SystemModule!
+static Phoney.Fake.TimeProvider.get -> System.TimeProvider?
+static Phoney.Fake.TimeProvider.set -> void
+static Phoney.Fake.Vehicle.get -> Phoney.Modules.VehicleModule!
+static Phoney.Fake.Word.get -> Phoney.Modules.WordModule!
+static Phoney.FakePath.Each<T>(this System.Collections.Generic.IEnumerable<T>! source) -> T
+static Phoney.FakeSeed.Begin(long? seed = null, string? pinHint = null) -> Phoney.FakeSeedRun!
+static Phoney.FakeSeed.FromEnvironment() -> long?
+static Phoney.FakeSeed.New() -> long
+static Phoney.FakeSeed.Pick() -> long
+static Phoney.FakeSeed.Run(System.Action! body, System.Action<string!>! report, long? seed = null) -> void
+static Phoney.FakeSeed.RunAsync(System.Func<System.Threading.Tasks.Task!>! body, System.Action<string!>! report, long? seed = null) -> System.Threading.Tasks.Task!
+static Phoney.FakeSeedRun.Current.get -> Phoney.FakeSeedRun?
+static Phoney.Generation.ConventionRules.AdaptedCategoryOf(string! fullTypeName) -> Phoney.Generation.TypeCategory
+static Phoney.Generation.ConventionRules.CategoryOf(string! fullTypeName, bool isEnum) -> Phoney.Generation.TypeCategory
+static Phoney.Generation.ConventionRules.ConventionCategoryOf(string! fullTypeName, bool isEnum) -> Phoney.Generation.TypeCategory
+static Phoney.Generation.ConventionRules.IsNumber(Phoney.Generation.TypeCategory c) -> bool
+static Phoney.Generation.ConventionRules.Match(string! memberName, Phoney.Generation.TypeCategory category, string! declaringTypeName) -> Phoney.Generation.ConventionKind
+static Phoney.Generation.ConventionRules.Normalize(string! name) -> string!
+static Phoney.Generation.ConventionValues.Bool(Phoney.Generation.FakeScope! scope, Phoney.Generation.ConventionKind kind, Phoney.Generation.MemberConstraints? constraints = null) -> bool
+static Phoney.Generation.ConventionValues.Char(Phoney.Generation.FakeScope! scope, Phoney.Generation.ConventionKind kind, Phoney.Generation.MemberConstraints? constraints = null) -> char
+static Phoney.Generation.ConventionValues.DateOnly(Phoney.Generation.FakeScope! scope, Phoney.Generation.ConventionKind kind, Phoney.Generation.MemberConstraints? constraints = null) -> System.DateOnly
+static Phoney.Generation.ConventionValues.DateTime(Phoney.Generation.FakeScope! scope, Phoney.Generation.ConventionKind kind, Phoney.Generation.MemberConstraints? constraints = null) -> System.DateTime
+static Phoney.Generation.ConventionValues.DateTimeOffset(Phoney.Generation.FakeScope! scope, Phoney.Generation.ConventionKind kind, Phoney.Generation.MemberConstraints? constraints = null) -> System.DateTimeOffset
+static Phoney.Generation.ConventionValues.Enum<TEnum>(Phoney.Generation.FakeScope! scope, Phoney.Generation.ConventionKind kind, Phoney.Generation.MemberConstraints? constraints = null) -> TEnum
+static Phoney.Generation.ConventionValues.Guid(Phoney.Generation.FakeScope! scope, Phoney.Generation.ConventionKind kind, Phoney.Generation.MemberConstraints? constraints = null) -> System.Guid
+static Phoney.Generation.ConventionValues.IPAddress(Phoney.Generation.FakeScope! scope, Phoney.Generation.ConventionKind kind, Phoney.Generation.MemberConstraints? constraints = null) -> System.Net.IPAddress!
+static Phoney.Generation.ConventionValues.Number<T>(Phoney.Generation.FakeScope! scope, Phoney.Generation.ConventionKind kind, Phoney.Generation.MemberConstraints? constraints = null) -> T
+static Phoney.Generation.ConventionValues.Rune(Phoney.Generation.FakeScope! scope, Phoney.Generation.ConventionKind kind, Phoney.Generation.MemberConstraints? constraints = null) -> System.Text.Rune
+static Phoney.Generation.ConventionValues.String(Phoney.Generation.FakeScope! scope, Phoney.Generation.ConventionKind kind, Phoney.Generation.MemberConstraints? constraints = null) -> string!
+static Phoney.Generation.ConventionValues.TimeOnly(Phoney.Generation.FakeScope! scope, Phoney.Generation.ConventionKind kind, Phoney.Generation.MemberConstraints? constraints = null) -> System.TimeOnly
+static Phoney.Generation.ConventionValues.TimeSpan(Phoney.Generation.FakeScope! scope, Phoney.Generation.ConventionKind kind, Phoney.Generation.MemberConstraints? constraints = null) -> System.TimeSpan
+static Phoney.Generation.ConventionValues.Uri(Phoney.Generation.FakeScope! scope, Phoney.Generation.ConventionKind kind, Phoney.Generation.MemberConstraints? constraints = null) -> System.Uri!
+static Phoney.Generation.ConventionValues.Validated<T>(Phoney.Generation.FakeScope! scope, Phoney.Generation.MemberConstraints? constraints, System.Func<Phoney.Generation.FakeScope!, T>! produce) -> T
+static Phoney.Generation.ConventionValues.Version(Phoney.Generation.FakeScope! scope, Phoney.Generation.ConventionKind kind, Phoney.Generation.MemberConstraints? constraints = null) -> System.Version!
+static Phoney.Generation.FakeArgument.From(System.Reflection.ParameterInfo! parameter) -> Phoney.Generation.FakeArgument!
+static Phoney.Generation.FakeArgument.From(System.Reflection.PropertyInfo! property) -> Phoney.Generation.FakeArgument!
+static Phoney.Generation.FakeArgument.operator !=(Phoney.Generation.FakeArgument? left, Phoney.Generation.FakeArgument? right) -> bool
+static Phoney.Generation.FakeArgument.operator ==(Phoney.Generation.FakeArgument? left, Phoney.Generation.FakeArgument? right) -> bool
+static Phoney.Generation.FakeDataOptions.DefaultSeed(string! testName, System.Collections.Generic.IEnumerable<Phoney.Generation.FakeArgument!>! arguments) -> long
+static Phoney.Generation.FakeDataOptions.ResolveSeed(long? explicitSeed, string! testName, System.Collections.Generic.IEnumerable<Phoney.Generation.FakeArgument!>! arguments, long? environmentSeed) -> long
+static Phoney.Generation.FakeDataOptions.TestName(System.Type? testClass, string! method) -> string!
+static Phoney.Generation.FakeScope.AddAll<TElement>(System.Collections.Generic.ICollection<TElement>? target, System.Collections.Generic.IEnumerable<TElement>? values, bool replace = false) -> void
+static Phoney.Generation.FakeScope.AddAll<TKey, TValue>(System.Collections.Generic.IDictionary<TKey, TValue>? target, System.Collections.Generic.IEnumerable<System.Collections.Generic.KeyValuePair<TKey, TValue>>? values, bool replace = false) -> void
+static Phoney.Generation.FakeScope.IsUnset<TValue>(TValue value) -> bool
+static Phoney.Generation.MemberConstraints.Of(params System.Attribute![]! attributes) -> Phoney.Generation.MemberConstraints?
+static Phoney.Generation.ModelRegistry.For<T>() -> Phoney.Generation.FakeModel<T>!
+static Phoney.Generation.ModelRegistry.Generated<T>() -> Phoney.Generation.FakeModel<T>!
+static Phoney.Generation.ModelRegistry.IsRegistered<T>() -> bool
+static Phoney.Generation.ModelRegistry.Register<T>(Phoney.Generation.FakeModel<T>! model) -> void
+static Phoney.Generation.ModelRegistry.RegisterDerivedTypes(System.Type! baseType, params System.Type![]! derivedTypes) -> void
+static Phoney.Generation.ScalarAdapters.Register<T>(System.Func<Phoney.Generation.FakeScope!, Phoney.Generation.ConventionKind, Phoney.Generation.MemberConstraints?, T>! produce) -> void
+static Phoney.Generation.ScalarAdapters.RegisterMoment<T>(System.Func<System.DateTimeOffset, T>! convert) -> void
+static Phoney.LocaleInfo.operator !=(Phoney.LocaleInfo? left, Phoney.LocaleInfo? right) -> bool
+static Phoney.LocaleInfo.operator ==(Phoney.LocaleInfo? left, Phoney.LocaleInfo? right) -> bool
+static Phoney.Locales.All.get -> System.Collections.Generic.IReadOnlyList<Phoney.LocaleInfo!>!
+static Phoney.Locales.Data(string! code) -> Phoney.Data.LocaleData!
+static Phoney.Locales.Exists(string! code) -> bool
+static Phoney.Locales.Extend(string! code, System.Action<Phoney.LocaleBuilder!>! configure) -> void
+static Phoney.Locales.Get(string! code) -> Phoney.LocaleInfo!
+static Phoney.Locales.Register(string! code, System.Action<Phoney.LocaleBuilder!>! configure) -> void
+static Phoney.Locales.Register(string! code, System.IO.Stream! utf8Json, params string![]! fallback) -> void
+static Phoney.MemberRules.Normal<T, TNumber>(this Phoney.MemberRules<T, TNumber> rules, double mean, double standardDeviation, double? min = null, double? max = null, int? decimals = null) -> Phoney.MemberRules<T, TNumber>
+static Phoney.MemberRules.Normal<T, TNumber>(this Phoney.MemberRules<T, TNumber?> rules, double mean, double standardDeviation, double? min = null, double? max = null, int? decimals = null) -> Phoney.MemberRules<T, TNumber?>
+static Phoney.MemberRules.SubsetOf<T, TElement>(this Phoney.MemberRules<T, System.Collections.Generic.HashSet<TElement>!> rules, System.Collections.Generic.IReadOnlyList<TElement>! values, Phoney.SubsetSize size) -> Phoney.MemberRules<T, System.Collections.Generic.HashSet<TElement>!>
+static Phoney.MemberRules.SubsetOf<T, TElement>(this Phoney.MemberRules<T, System.Collections.Generic.HashSet<TElement>!> rules, System.Collections.Generic.IReadOnlyList<TElement>! values, System.Collections.Generic.IReadOnlyList<double>! weights, Phoney.SubsetSize size) -> Phoney.MemberRules<T, System.Collections.Generic.HashSet<TElement>!>
+static Phoney.MemberRules.SubsetOf<T, TElement>(this Phoney.MemberRules<T, System.Collections.Generic.ICollection<TElement>!> rules, System.Collections.Generic.IReadOnlyList<TElement>! values, Phoney.SubsetSize size) -> Phoney.MemberRules<T, System.Collections.Generic.ICollection<TElement>!>
+static Phoney.MemberRules.SubsetOf<T, TElement>(this Phoney.MemberRules<T, System.Collections.Generic.ICollection<TElement>!> rules, System.Collections.Generic.IReadOnlyList<TElement>! values, System.Collections.Generic.IReadOnlyList<double>! weights, Phoney.SubsetSize size) -> Phoney.MemberRules<T, System.Collections.Generic.ICollection<TElement>!>
+static Phoney.MemberRules.SubsetOf<T, TElement>(this Phoney.MemberRules<T, System.Collections.Generic.IEnumerable<TElement>!> rules, System.Collections.Generic.IReadOnlyList<TElement>! values, Phoney.SubsetSize size) -> Phoney.MemberRules<T, System.Collections.Generic.IEnumerable<TElement>!>
+static Phoney.MemberRules.SubsetOf<T, TElement>(this Phoney.MemberRules<T, System.Collections.Generic.IEnumerable<TElement>!> rules, System.Collections.Generic.IReadOnlyList<TElement>! values, System.Collections.Generic.IReadOnlyList<double>! weights, Phoney.SubsetSize size) -> Phoney.MemberRules<T, System.Collections.Generic.IEnumerable<TElement>!>
+static Phoney.MemberRules.SubsetOf<T, TElement>(this Phoney.MemberRules<T, System.Collections.Generic.IList<TElement>!> rules, System.Collections.Generic.IReadOnlyList<TElement>! values, Phoney.SubsetSize size) -> Phoney.MemberRules<T, System.Collections.Generic.IList<TElement>!>
+static Phoney.MemberRules.SubsetOf<T, TElement>(this Phoney.MemberRules<T, System.Collections.Generic.IList<TElement>!> rules, System.Collections.Generic.IReadOnlyList<TElement>! values, System.Collections.Generic.IReadOnlyList<double>! weights, Phoney.SubsetSize size) -> Phoney.MemberRules<T, System.Collections.Generic.IList<TElement>!>
+static Phoney.MemberRules.SubsetOf<T, TElement>(this Phoney.MemberRules<T, System.Collections.Generic.IReadOnlyCollection<TElement>!> rules, System.Collections.Generic.IReadOnlyList<TElement>! values, Phoney.SubsetSize size) -> Phoney.MemberRules<T, System.Collections.Generic.IReadOnlyCollection<TElement>!>
+static Phoney.MemberRules.SubsetOf<T, TElement>(this Phoney.MemberRules<T, System.Collections.Generic.IReadOnlyCollection<TElement>!> rules, System.Collections.Generic.IReadOnlyList<TElement>! values, System.Collections.Generic.IReadOnlyList<double>! weights, Phoney.SubsetSize size) -> Phoney.MemberRules<T, System.Collections.Generic.IReadOnlyCollection<TElement>!>
+static Phoney.MemberRules.SubsetOf<T, TElement>(this Phoney.MemberRules<T, System.Collections.Generic.IReadOnlyList<TElement>!> rules, System.Collections.Generic.IReadOnlyList<TElement>! values, Phoney.SubsetSize size) -> Phoney.MemberRules<T, System.Collections.Generic.IReadOnlyList<TElement>!>
+static Phoney.MemberRules.SubsetOf<T, TElement>(this Phoney.MemberRules<T, System.Collections.Generic.IReadOnlyList<TElement>!> rules, System.Collections.Generic.IReadOnlyList<TElement>! values, System.Collections.Generic.IReadOnlyList<double>! weights, Phoney.SubsetSize size) -> Phoney.MemberRules<T, System.Collections.Generic.IReadOnlyList<TElement>!>
+static Phoney.MemberRules.SubsetOf<T, TElement>(this Phoney.MemberRules<T, System.Collections.Generic.ISet<TElement>!> rules, System.Collections.Generic.IReadOnlyList<TElement>! values, Phoney.SubsetSize size) -> Phoney.MemberRules<T, System.Collections.Generic.ISet<TElement>!>
+static Phoney.MemberRules.SubsetOf<T, TElement>(this Phoney.MemberRules<T, System.Collections.Generic.ISet<TElement>!> rules, System.Collections.Generic.IReadOnlyList<TElement>! values, System.Collections.Generic.IReadOnlyList<double>! weights, Phoney.SubsetSize size) -> Phoney.MemberRules<T, System.Collections.Generic.ISet<TElement>!>
+static Phoney.MemberRules.SubsetOf<T, TElement>(this Phoney.MemberRules<T, System.Collections.Generic.List<TElement>!> rules, System.Collections.Generic.IReadOnlyList<TElement>! values, Phoney.SubsetSize size) -> Phoney.MemberRules<T, System.Collections.Generic.List<TElement>!>
+static Phoney.MemberRules.SubsetOf<T, TElement>(this Phoney.MemberRules<T, System.Collections.Generic.List<TElement>!> rules, System.Collections.Generic.IReadOnlyList<TElement>! values, System.Collections.Generic.IReadOnlyList<double>! weights, Phoney.SubsetSize size) -> Phoney.MemberRules<T, System.Collections.Generic.List<TElement>!>
+static Phoney.MemberRules.SubsetOf<T, TElement>(this Phoney.MemberRules<T, TElement[]!> rules, System.Collections.Generic.IReadOnlyList<TElement>! values, Phoney.SubsetSize size) -> Phoney.MemberRules<T, TElement[]!>
+static Phoney.MemberRules.SubsetOf<T, TElement>(this Phoney.MemberRules<T, TElement[]!> rules, System.Collections.Generic.IReadOnlyList<TElement>! values, System.Collections.Generic.IReadOnlyList<double>! weights, Phoney.SubsetSize size) -> Phoney.MemberRules<T, TElement[]!>
+static Phoney.Modules.AddressProfile.operator !=(Phoney.Modules.AddressProfile? left, Phoney.Modules.AddressProfile? right) -> bool
+static Phoney.Modules.AddressProfile.operator ==(Phoney.Modules.AddressProfile? left, Phoney.Modules.AddressProfile? right) -> bool
+static Phoney.Modules.Airline.operator !=(Phoney.Modules.Airline left, Phoney.Modules.Airline right) -> bool
+static Phoney.Modules.Airline.operator ==(Phoney.Modules.Airline left, Phoney.Modules.Airline right) -> bool
+static Phoney.Modules.Airplane.operator !=(Phoney.Modules.Airplane left, Phoney.Modules.Airplane right) -> bool
+static Phoney.Modules.Airplane.operator ==(Phoney.Modules.Airplane left, Phoney.Modules.Airplane right) -> bool
+static Phoney.Modules.Airport.operator !=(Phoney.Modules.Airport left, Phoney.Modules.Airport right) -> bool
+static Phoney.Modules.Airport.operator ==(Phoney.Modules.Airport left, Phoney.Modules.Airport right) -> bool
+static Phoney.Modules.ChemicalElement.operator !=(Phoney.Modules.ChemicalElement left, Phoney.Modules.ChemicalElement right) -> bool
+static Phoney.Modules.ChemicalElement.operator ==(Phoney.Modules.ChemicalElement left, Phoney.Modules.ChemicalElement right) -> bool
+static Phoney.Modules.CmykColor.operator !=(Phoney.Modules.CmykColor left, Phoney.Modules.CmykColor right) -> bool
+static Phoney.Modules.CmykColor.operator ==(Phoney.Modules.CmykColor left, Phoney.Modules.CmykColor right) -> bool
+static Phoney.Modules.Currency.operator !=(Phoney.Modules.Currency left, Phoney.Modules.Currency right) -> bool
+static Phoney.Modules.Currency.operator ==(Phoney.Modules.Currency left, Phoney.Modules.Currency right) -> bool
+static Phoney.Modules.FinanceModule.PrettyPrintIban(string! iban) -> string!
+static Phoney.Modules.HelpersModule.LuhnCheck(string! digits) -> bool
+static Phoney.Modules.HelpersModule.LuhnCheckDigit(string! digits) -> int
+static Phoney.Modules.HelpersModule.Slugify(string! text) -> string!
+static Phoney.Modules.HslColor.operator !=(Phoney.Modules.HslColor left, Phoney.Modules.HslColor right) -> bool
+static Phoney.Modules.HslColor.operator ==(Phoney.Modules.HslColor left, Phoney.Modules.HslColor right) -> bool
+static Phoney.Modules.HwbColor.operator !=(Phoney.Modules.HwbColor left, Phoney.Modules.HwbColor right) -> bool
+static Phoney.Modules.HwbColor.operator ==(Phoney.Modules.HwbColor left, Phoney.Modules.HwbColor right) -> bool
+static Phoney.Modules.ImageSources.Avatar.get -> string!
+static Phoney.Modules.ImageSources.Avatar.set -> void
+static Phoney.Modules.ImageSources.Photo.get -> string!
+static Phoney.Modules.ImageSources.Photo.set -> void
+static Phoney.Modules.ImageSources.Reset() -> void
+static Phoney.Modules.ImageSources.UseHost(string! baseUrl) -> void
+static Phoney.Modules.LabColor.operator !=(Phoney.Modules.LabColor left, Phoney.Modules.LabColor right) -> bool
+static Phoney.Modules.LabColor.operator ==(Phoney.Modules.LabColor left, Phoney.Modules.LabColor right) -> bool
+static Phoney.Modules.Language.operator !=(Phoney.Modules.Language left, Phoney.Modules.Language right) -> bool
+static Phoney.Modules.Language.operator ==(Phoney.Modules.Language left, Phoney.Modules.Language right) -> bool
+static Phoney.Modules.LchColor.operator !=(Phoney.Modules.LchColor left, Phoney.Modules.LchColor right) -> bool
+static Phoney.Modules.LchColor.operator ==(Phoney.Modules.LchColor left, Phoney.Modules.LchColor right) -> bool
+static Phoney.Modules.PersonProfile.operator !=(Phoney.Modules.PersonProfile? left, Phoney.Modules.PersonProfile? right) -> bool
+static Phoney.Modules.PersonProfile.operator ==(Phoney.Modules.PersonProfile? left, Phoney.Modules.PersonProfile? right) -> bool
+static Phoney.Modules.RgbColor.operator !=(Phoney.Modules.RgbColor left, Phoney.Modules.RgbColor right) -> bool
+static Phoney.Modules.RgbColor.operator ==(Phoney.Modules.RgbColor left, Phoney.Modules.RgbColor right) -> bool
+static Phoney.Modules.Unit.operator !=(Phoney.Modules.Unit left, Phoney.Modules.Unit right) -> bool
+static Phoney.Modules.Unit.operator ==(Phoney.Modules.Unit left, Phoney.Modules.Unit right) -> bool
+static Phoney.NationalIdRequest.operator !=(Phoney.NationalIdRequest left, Phoney.NationalIdRequest right) -> bool
+static Phoney.NationalIdRequest.operator ==(Phoney.NationalIdRequest left, Phoney.NationalIdRequest right) -> bool
+static Phoney.NationalIds.Find(Phoney.NationalIdKind kind, string! country) -> Phoney.NationalIdScheme?
+static Phoney.NationalIds.Get(Phoney.NationalIdKind kind, string! country) -> Phoney.NationalIdScheme!
+static Phoney.NationalIds.IsValid(Phoney.NationalIdKind kind, string! country, string! value) -> bool
+static Phoney.NationalIds.Register(Phoney.NationalIdScheme! scheme) -> void
+static Phoney.NationalIds.Remove(Phoney.NationalIdKind kind, string! country) -> bool
+static Phoney.NationalIds.Supported(Phoney.NationalIdKind kind) -> System.Collections.Generic.IReadOnlyList<string!>!
+static Phoney.SeededRandom.DeriveSeed(long seed, long index) -> long
+static Phoney.SeededRandom.KeySeed(string! key) -> long
+static Phoney.SubsetSize.FromInt32(int count) -> Phoney.SubsetSize
+static Phoney.SubsetSize.FromTuple((int Min, int Max) range) -> Phoney.SubsetSize
+static Phoney.SubsetSize.implicit operator Phoney.SubsetSize((int Min, int Max) range) -> Phoney.SubsetSize
+static Phoney.SubsetSize.implicit operator Phoney.SubsetSize(int count) -> Phoney.SubsetSize
+static Phoney.SubsetSize.operator !=(Phoney.SubsetSize left, Phoney.SubsetSize right) -> bool
+static Phoney.SubsetSize.operator ==(Phoney.SubsetSize left, Phoney.SubsetSize right) -> bool
+static Phoney.TakenStep.operator !=(Phoney.TakenStep left, Phoney.TakenStep right) -> bool
+static Phoney.TakenStep.operator ==(Phoney.TakenStep left, Phoney.TakenStep right) -> bool
+static Phoney.Templates.TemplateFunctions.Contains(string! name) -> bool
+static Phoney.Templates.TemplateFunctions.Names.get -> System.Collections.Generic.IReadOnlyCollection<string!>!
+static Phoney.Templates.TemplateFunctions.Register(string! name, Phoney.Templates.TemplateFunction! function) -> void
+static Phoney.Transition<TState>.operator !=(Phoney.Transition<TState>? left, Phoney.Transition<TState>? right) -> bool
+static Phoney.Transition<TState>.operator ==(Phoney.Transition<TState>? left, Phoney.Transition<TState>? right) -> bool
+static readonly Phoney.Faker.DefaultSeededReferenceDate -> System.DateTimeOffset
+virtual Phoney.Generation.FakeModel<T>.Fill(T instance, int member, object? values, bool replace) -> void
+virtual Phoney.Generation.FakeModel<T>.Populate(T instance, Phoney.Generation.FakeScope! scope, Phoney.PopulateMode mode) -> T
+virtual Phoney.Templates.TemplateFunction.Invoke(Phoney.Faker! faker, Phoney.Templates.TemplateArgs! args) -> string!
+~override Phoney.Modules.Airline.Equals(object obj) -> bool
+~override Phoney.Modules.Airline.ToString() -> string
+~override Phoney.Modules.Airplane.Equals(object obj) -> bool
+~override Phoney.Modules.Airplane.ToString() -> string
+~override Phoney.Modules.Airport.Equals(object obj) -> bool
+~override Phoney.Modules.Airport.ToString() -> string
+~override Phoney.Modules.ChemicalElement.Equals(object obj) -> bool
+~override Phoney.Modules.ChemicalElement.ToString() -> string
+~override Phoney.Modules.CmykColor.Equals(object obj) -> bool
+~override Phoney.Modules.CmykColor.ToString() -> string
+~override Phoney.Modules.Currency.Equals(object obj) -> bool
+~override Phoney.Modules.Currency.ToString() -> string
+~override Phoney.Modules.HslColor.Equals(object obj) -> bool
+~override Phoney.Modules.HslColor.ToString() -> string
+~override Phoney.Modules.HwbColor.Equals(object obj) -> bool
+~override Phoney.Modules.HwbColor.ToString() -> string
+~override Phoney.Modules.LabColor.Equals(object obj) -> bool
+~override Phoney.Modules.LabColor.ToString() -> string
+~override Phoney.Modules.Language.Equals(object obj) -> bool
+~override Phoney.Modules.Language.ToString() -> string
+~override Phoney.Modules.LchColor.Equals(object obj) -> bool
+~override Phoney.Modules.LchColor.ToString() -> string
+~override Phoney.Modules.RgbColor.Equals(object obj) -> bool
+~override Phoney.Modules.RgbColor.ToString() -> string
+~override Phoney.Modules.Unit.Equals(object obj) -> bool
+~override Phoney.Modules.Unit.ToString() -> string
+~override Phoney.NationalIdRequest.Equals(object obj) -> bool
+~override Phoney.NationalIdRequest.ToString() -> string
+~override Phoney.SubsetSize.Equals(object obj) -> bool
+~override Phoney.SubsetSize.ToString() -> string
+~override Phoney.TakenStep.Equals(object obj) -> bool

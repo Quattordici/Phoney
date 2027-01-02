@@ -1,0 +1,36 @@
+#nullable enable
+Phoney.TUnit.FakeCheckAttribute
+Phoney.TUnit.FakeCheckAttribute.Count.get -> int
+Phoney.TUnit.FakeCheckAttribute.Count.set -> void
+Phoney.TUnit.FakeCheckAttribute.FakeCheckAttribute() -> void
+Phoney.TUnit.FakeCheckAttribute.Locale.get -> string?
+Phoney.TUnit.FakeCheckAttribute.Locale.set -> void
+Phoney.TUnit.FakeCheckAttribute.MaxShrinks.get -> int
+Phoney.TUnit.FakeCheckAttribute.MaxShrinks.set -> void
+Phoney.TUnit.FakeCheckAttribute.NullProbability.get -> double
+Phoney.TUnit.FakeCheckAttribute.NullProbability.set -> void
+Phoney.TUnit.FakeCheckAttribute.OnTestRegistered(TUnit.Core.TestRegisteredContext! context) -> System.Threading.Tasks.ValueTask
+Phoney.TUnit.FakeCheckAttribute.Order.get -> int
+Phoney.TUnit.FakeCheckAttribute.ReferenceDate.get -> string?
+Phoney.TUnit.FakeCheckAttribute.ReferenceDate.set -> void
+Phoney.TUnit.FakeCheckAttribute.Seed.get -> long
+Phoney.TUnit.FakeCheckAttribute.Seed.set -> void
+Phoney.TUnit.FakeDataAttribute
+Phoney.TUnit.FakeDataAttribute.Count.get -> int
+Phoney.TUnit.FakeDataAttribute.Count.set -> void
+Phoney.TUnit.FakeDataAttribute.FakeDataAttribute() -> void
+Phoney.TUnit.FakeDataAttribute.Locale.get -> string?
+Phoney.TUnit.FakeDataAttribute.Locale.set -> void
+Phoney.TUnit.FakeDataAttribute.NullProbability.get -> double
+Phoney.TUnit.FakeDataAttribute.NullProbability.set -> void
+Phoney.TUnit.FakeDataAttribute.ReferenceDate.get -> string?
+Phoney.TUnit.FakeDataAttribute.ReferenceDate.set -> void
+Phoney.TUnit.FakeDataAttribute.Seed.get -> long
+Phoney.TUnit.FakeDataAttribute.Seed.set -> void
+Phoney.TUnit.FakeSeedAttribute
+Phoney.TUnit.FakeSeedAttribute.FakeSeedAttribute() -> void
+Phoney.TUnit.FakeSeedAttribute.FakeSeedAttribute(long seed) -> void
+Phoney.TUnit.FakeSeedAttribute.OnTestRegistered(TUnit.Core.TestRegisteredContext! context) -> System.Threading.Tasks.ValueTask
+Phoney.TUnit.FakeSeedAttribute.Order.get -> int
+Phoney.TUnit.FakeSeedAttribute.ScopeType.get -> System.Type!
+Phoney.TUnit.FakeSeedAttribute.Seed.get -> long?

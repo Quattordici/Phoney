@@ -1,0 +1,58 @@
+#nullable enable
+Phoney.NodaTime.InstantValues
+Phoney.NodaTime.InstantValues.Anytime() -> NodaTime.Instant
+Phoney.NodaTime.InstantValues.Between(NodaTime.Instant from, NodaTime.Instant to) -> NodaTime.Instant
+Phoney.NodaTime.InstantValues.Future(int years = 1) -> NodaTime.Instant
+Phoney.NodaTime.InstantValues.InstantValues() -> void
+Phoney.NodaTime.InstantValues.Past(int years = 1) -> NodaTime.Instant
+Phoney.NodaTime.InstantValues.Recent(int days = 1) -> NodaTime.Instant
+Phoney.NodaTime.InstantValues.Soon(int days = 1) -> NodaTime.Instant
+Phoney.NodaTime.LocalDateTimeValues
+Phoney.NodaTime.LocalDateTimeValues.Between(NodaTime.LocalDateTime from, NodaTime.LocalDateTime to) -> NodaTime.LocalDateTime
+Phoney.NodaTime.LocalDateTimeValues.Future(int years = 1) -> NodaTime.LocalDateTime
+Phoney.NodaTime.LocalDateTimeValues.LocalDateTimeValues() -> void
+Phoney.NodaTime.LocalDateTimeValues.Past(int years = 1) -> NodaTime.LocalDateTime
+Phoney.NodaTime.LocalDateTimeValues.Recent(int days = 1) -> NodaTime.LocalDateTime
+Phoney.NodaTime.LocalDateTimeValues.Soon(int days = 1) -> NodaTime.LocalDateTime
+Phoney.NodaTime.LocalDateValues
+Phoney.NodaTime.LocalDateValues.Between(NodaTime.LocalDate from, NodaTime.LocalDate to) -> NodaTime.LocalDate
+Phoney.NodaTime.LocalDateValues.Birthdate(int minAge = 18, int maxAge = 80) -> NodaTime.LocalDate
+Phoney.NodaTime.LocalDateValues.Future(int years = 1) -> NodaTime.LocalDate
+Phoney.NodaTime.LocalDateValues.LocalDateValues() -> void
+Phoney.NodaTime.LocalDateValues.Past(int years = 1) -> NodaTime.LocalDate
+Phoney.NodaTime.LocalDateValues.Recent(int days = 1) -> NodaTime.LocalDate
+Phoney.NodaTime.LocalDateValues.Soon(int days = 1) -> NodaTime.LocalDate
+Phoney.NodaTime.NodaTimeFakerExtensions
+Phoney.NodaTime.NodaTimeModule
+Phoney.NodaTime.NodaTimeModule.AnnualDate() -> NodaTime.AnnualDate
+Phoney.NodaTime.NodaTimeModule.DateInterval(int years = 1) -> NodaTime.DateInterval!
+Phoney.NodaTime.NodaTimeModule.DateInterval(NodaTime.LocalDate from, NodaTime.LocalDate to) -> NodaTime.DateInterval!
+Phoney.NodaTime.NodaTimeModule.Duration(NodaTime.Duration min, NodaTime.Duration max) -> NodaTime.Duration
+Phoney.NodaTime.NodaTimeModule.Instant.get -> Phoney.NodaTime.InstantValues
+Phoney.NodaTime.NodaTimeModule.Interval(int years = 1) -> NodaTime.Interval
+Phoney.NodaTime.NodaTimeModule.Interval(NodaTime.Instant from, NodaTime.Instant to) -> NodaTime.Interval
+Phoney.NodaTime.NodaTimeModule.LocalDate.get -> Phoney.NodaTime.LocalDateValues
+Phoney.NodaTime.NodaTimeModule.LocalDateTime.get -> Phoney.NodaTime.LocalDateTimeValues
+Phoney.NodaTime.NodaTimeModule.NodaTimeModule() -> void
+Phoney.NodaTime.NodaTimeModule.Offset() -> NodaTime.Offset
+Phoney.NodaTime.NodaTimeModule.Period(int minDays = 0, int maxDays = 30) -> NodaTime.Period!
+Phoney.NodaTime.NodaTimeModule.TimeOfDay() -> NodaTime.LocalTime
+Phoney.NodaTime.NodaTimeModule.TimeZone() -> NodaTime.DateTimeZone!
+Phoney.NodaTime.NodaTimeModule.YearMonth(int years = 1) -> NodaTime.YearMonth
+Phoney.NodaTime.NodaTimeModule.YearMonth(NodaTime.YearMonth from, NodaTime.YearMonth to) -> NodaTime.YearMonth
+Phoney.NodaTime.NodaTimeModule.ZonedDateTime.get -> Phoney.NodaTime.ZonedDateTimeValues
+Phoney.NodaTime.NodaTimeValues
+Phoney.NodaTime.ZonedDateTimeValues
+Phoney.NodaTime.ZonedDateTimeValues.Future(int years = 1, NodaTime.DateTimeZone? zone = null) -> NodaTime.ZonedDateTime
+Phoney.NodaTime.ZonedDateTimeValues.Past(int years = 1, NodaTime.DateTimeZone? zone = null) -> NodaTime.ZonedDateTime
+Phoney.NodaTime.ZonedDateTimeValues.Recent(int days = 1, NodaTime.DateTimeZone? zone = null) -> NodaTime.ZonedDateTime
+Phoney.NodaTime.ZonedDateTimeValues.Soon(int days = 1, NodaTime.DateTimeZone? zone = null) -> NodaTime.ZonedDateTime
+Phoney.NodaTime.ZonedDateTimeValues.ZonedDateTimeValues() -> void
+static Phoney.NodaTime.NodaTimeFakerExtensions.Noda(this Phoney.IFaker! faker) -> Phoney.NodaTime.NodaTimeModule
+static Phoney.NodaTime.NodaTimeValues.Duration(Phoney.Generation.FakeScope! scope, Phoney.Generation.ConventionKind kind, Phoney.Generation.MemberConstraints? constraints = null) -> NodaTime.Duration
+static Phoney.NodaTime.NodaTimeValues.Instant(Phoney.Generation.FakeScope! scope, Phoney.Generation.ConventionKind kind, Phoney.Generation.MemberConstraints? constraints = null) -> NodaTime.Instant
+static Phoney.NodaTime.NodaTimeValues.LocalDate(Phoney.Generation.FakeScope! scope, Phoney.Generation.ConventionKind kind, Phoney.Generation.MemberConstraints? constraints = null) -> NodaTime.LocalDate
+static Phoney.NodaTime.NodaTimeValues.LocalDateTime(Phoney.Generation.FakeScope! scope, Phoney.Generation.ConventionKind kind, Phoney.Generation.MemberConstraints? constraints = null) -> NodaTime.LocalDateTime
+static Phoney.NodaTime.NodaTimeValues.LocalTime(Phoney.Generation.FakeScope! scope, Phoney.Generation.ConventionKind kind, Phoney.Generation.MemberConstraints? constraints = null) -> NodaTime.LocalTime
+static Phoney.NodaTime.NodaTimeValues.OffsetDateTime(Phoney.Generation.FakeScope! scope, Phoney.Generation.ConventionKind kind, Phoney.Generation.MemberConstraints? constraints = null) -> NodaTime.OffsetDateTime
+static Phoney.NodaTime.NodaTimeValues.ZonedDateTime(Phoney.Generation.FakeScope! scope, Phoney.Generation.ConventionKind kind, Phoney.Generation.MemberConstraints? constraints = null) -> NodaTime.ZonedDateTime

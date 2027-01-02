@@ -1,0 +1,37 @@
+#nullable enable
+Phoney.NUnit.FakeCheckAttribute
+Phoney.NUnit.FakeCheckAttribute.BuildFrom(NUnit.Framework.Interfaces.IMethodInfo! method, NUnit.Framework.Internal.Test? suite) -> System.Collections.Generic.IEnumerable<NUnit.Framework.Internal.TestMethod!>!
+Phoney.NUnit.FakeCheckAttribute.Count.get -> int
+Phoney.NUnit.FakeCheckAttribute.Count.set -> void
+Phoney.NUnit.FakeCheckAttribute.FakeCheckAttribute() -> void
+Phoney.NUnit.FakeCheckAttribute.Locale.get -> string?
+Phoney.NUnit.FakeCheckAttribute.Locale.set -> void
+Phoney.NUnit.FakeCheckAttribute.MaxShrinks.get -> int
+Phoney.NUnit.FakeCheckAttribute.MaxShrinks.set -> void
+Phoney.NUnit.FakeCheckAttribute.NullProbability.get -> double
+Phoney.NUnit.FakeCheckAttribute.NullProbability.set -> void
+Phoney.NUnit.FakeCheckAttribute.ReferenceDate.get -> string?
+Phoney.NUnit.FakeCheckAttribute.ReferenceDate.set -> void
+Phoney.NUnit.FakeCheckAttribute.Seed.get -> long
+Phoney.NUnit.FakeCheckAttribute.Seed.set -> void
+Phoney.NUnit.FakeCheckAttribute.Wrap(NUnit.Framework.Internal.Commands.TestCommand! command) -> NUnit.Framework.Internal.Commands.TestCommand!
+Phoney.NUnit.FakeDataAttribute
+Phoney.NUnit.FakeDataAttribute.BuildFrom(NUnit.Framework.Interfaces.IMethodInfo! method, NUnit.Framework.Internal.Test? suite) -> System.Collections.Generic.IEnumerable<NUnit.Framework.Internal.TestMethod!>!
+Phoney.NUnit.FakeDataAttribute.Count.get -> int
+Phoney.NUnit.FakeDataAttribute.Count.set -> void
+Phoney.NUnit.FakeDataAttribute.FakeDataAttribute() -> void
+Phoney.NUnit.FakeDataAttribute.Locale.get -> string?
+Phoney.NUnit.FakeDataAttribute.Locale.set -> void
+Phoney.NUnit.FakeDataAttribute.NullProbability.get -> double
+Phoney.NUnit.FakeDataAttribute.NullProbability.set -> void
+Phoney.NUnit.FakeDataAttribute.ReferenceDate.get -> string?
+Phoney.NUnit.FakeDataAttribute.ReferenceDate.set -> void
+Phoney.NUnit.FakeDataAttribute.Seed.get -> long
+Phoney.NUnit.FakeDataAttribute.Seed.set -> void
+Phoney.NUnit.FakeSeedAttribute
+Phoney.NUnit.FakeSeedAttribute.AfterTest(NUnit.Framework.Interfaces.ITest! test) -> void
+Phoney.NUnit.FakeSeedAttribute.BeforeTest(NUnit.Framework.Interfaces.ITest! test) -> void
+Phoney.NUnit.FakeSeedAttribute.FakeSeedAttribute() -> void
+Phoney.NUnit.FakeSeedAttribute.FakeSeedAttribute(long seed) -> void
+Phoney.NUnit.FakeSeedAttribute.Seed.get -> long?
+Phoney.NUnit.FakeSeedAttribute.Targets.get -> NUnit.Framework.ActionTargets

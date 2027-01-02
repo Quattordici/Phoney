@@ -12,6 +12,17 @@
     <AdditionalFiles Include="$(MSBuildThisFileDirectory)BannedSymbols.txt" Link="BannedSymbols.txt" />
   </ItemGroup>
 
+  <!--
+    The public API of every package is listed in PublicAPI.Shipped.txt (released) and PublicAPI.Unshipped.txt (added since), next to the project: a public
+    member that is missing there, or listed but gone, fails the build (RS0016/RS0017), so an accidental change of the surface can't slip through.
+    Items are evaluated after all properties, so IsPackable here already sees the value set in the project file.
+  -->
+  <ItemGroup Condition="'$(IsPackable)' == 'true'">
+    <PackageReference Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" PrivateAssets="all" />
+    <AdditionalFiles Include="PublicAPI.Shipped.txt" />
+    <AdditionalFiles Include="PublicAPI.Unshipped.txt" />
+  </ItemGroup>
+
   <!-- Development-only analyzers (not shipped): enumeration of unordered collections must not decide generated values. -->
   <ItemGroup>
     <ProjectReference Include="$(MSBuildThisFileDirectory)../tools/Phoney.DevAnalyzers/Phoney.DevAnalyzers.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" PrivateAssets="all" />

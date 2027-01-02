@@ -1,0 +1,3 @@
+#nullable enable
+Microsoft.EntityFrameworkCore.PhoneyEntityTypeBuilderExtensions
+static Microsoft.EntityFrameworkCore.PhoneyEntityTypeBuilderExtensions.HasFakeData<T>(this Microsoft.EntityFrameworkCore.Metadata.Builders.EntityTypeBuilder<T!>! builder, int count, System.Func<Phoney.ObjectGenerator<T!>!, Phoney.ObjectGenerator<T!>!>? configure = null, long? seed = null) -> System.Collections.Generic.IReadOnlyList<T!>!

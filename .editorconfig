@@ -257,6 +257,11 @@ dotnet_diagnostic.CA1309.severity = warning
 dotnet_diagnostic.CA1310.severity = warning
 dotnet_diagnostic.CA1311.severity = warning
 
+# Public API tracking (PublicApiAnalyzers): RS0016/RS0017 keep PublicAPI.*.txt in step with the code. The two overload-design rules are off because the
+# shipped API already has overloads with optional parameters (Date.Past, Number.Int…), and changing them would break callers.
+dotnet_diagnostic.RS0026.severity = none
+dotnet_diagnostic.RS0027.severity = none
+
 # ---------------------------------------------------------------------------
 # Tests: relax a few rules
 # ---------------------------------------------------------------------------

@@ -1,0 +1,35 @@
+#nullable enable
+override Phoney.Xunit.FakeDataAttribute.GetData(System.Reflection.MethodInfo! testMethod, Xunit.Sdk.DisposalTracker! disposalTracker) -> System.Threading.Tasks.ValueTask<System.Collections.Generic.IReadOnlyCollection<Xunit.ITheoryDataRow!>!>
+override Phoney.Xunit.FakeDataAttribute.SupportsDiscoveryEnumeration() -> bool
+override Phoney.Xunit.FakeSeedAttribute.After(System.Reflection.MethodInfo! methodUnderTest, Xunit.v3.IXunitTest! test) -> void
+override Phoney.Xunit.FakeSeedAttribute.Before(System.Reflection.MethodInfo! methodUnderTest, Xunit.v3.IXunitTest! test) -> void
+Phoney.Xunit.FakeCheckAttribute
+Phoney.Xunit.FakeCheckAttribute.Count.get -> int
+Phoney.Xunit.FakeCheckAttribute.Count.set -> void
+Phoney.Xunit.FakeCheckAttribute.FakeCheckAttribute(string? sourceFilePath = null, int sourceLineNumber = -1) -> void
+Phoney.Xunit.FakeCheckAttribute.Locale.get -> string?
+Phoney.Xunit.FakeCheckAttribute.Locale.set -> void
+Phoney.Xunit.FakeCheckAttribute.MaxShrinks.get -> int
+Phoney.Xunit.FakeCheckAttribute.MaxShrinks.set -> void
+Phoney.Xunit.FakeCheckAttribute.NullProbability.get -> double
+Phoney.Xunit.FakeCheckAttribute.NullProbability.set -> void
+Phoney.Xunit.FakeCheckAttribute.ReferenceDate.get -> string?
+Phoney.Xunit.FakeCheckAttribute.ReferenceDate.set -> void
+Phoney.Xunit.FakeCheckAttribute.Seed.get -> long
+Phoney.Xunit.FakeCheckAttribute.Seed.set -> void
+Phoney.Xunit.FakeDataAttribute
+Phoney.Xunit.FakeDataAttribute.Count.get -> int
+Phoney.Xunit.FakeDataAttribute.Count.set -> void
+Phoney.Xunit.FakeDataAttribute.FakeDataAttribute() -> void
+Phoney.Xunit.FakeDataAttribute.Locale.get -> string?
+Phoney.Xunit.FakeDataAttribute.Locale.set -> void
+Phoney.Xunit.FakeDataAttribute.NullProbability.get -> double
+Phoney.Xunit.FakeDataAttribute.NullProbability.set -> void
+Phoney.Xunit.FakeDataAttribute.ReferenceDate.get -> string?
+Phoney.Xunit.FakeDataAttribute.ReferenceDate.set -> void
+Phoney.Xunit.FakeDataAttribute.Seed.get -> long
+Phoney.Xunit.FakeDataAttribute.Seed.set -> void
+Phoney.Xunit.FakeSeedAttribute
+Phoney.Xunit.FakeSeedAttribute.FakeSeedAttribute() -> void
+Phoney.Xunit.FakeSeedAttribute.FakeSeedAttribute(long seed) -> void
+Phoney.Xunit.FakeSeedAttribute.Seed.get -> long?
