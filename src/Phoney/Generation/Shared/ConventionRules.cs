@@ -122,7 +122,10 @@ static class ConventionRules
             // A new word starts at an upper-case letter after a lower-case letter or digit, or before "Xy" in "XMLParser".
             if (char.IsUpper(c) && current.Length > 0 &&
                 (!char.IsUpper(name[i - 1]) || (i + 1 < name.Length && char.IsLower(name[i + 1]))))
+            {
                 Flush();
+            }
+
             current.Append(char.ToLowerInvariant(c));
         }
 

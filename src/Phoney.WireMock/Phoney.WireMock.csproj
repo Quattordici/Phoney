@@ -2,7 +2,6 @@
   <PropertyGroup>
     <TargetFrameworks>$(PhoneyTargetFrameworks)</TargetFrameworks>
     <RootNamespace>Phoney.WireMock</RootNamespace>
-    <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <!-- Not IsAotCompatible (WireMock.Net is not trim safe), but the analyzers still flag reflection that is added unannounced: the JsonTypeInfo overloads stay reflection free. -->
     <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
     <EnableAotAnalyzer>true</EnableAotAnalyzer>
@@ -10,7 +9,6 @@
     <PackageId>Phoney.WireMock</PackageId>
     <Description>Phoney fake data for WireMock.Net mocks: Response.Create().WithFakeJson(Fake.For&lt;Customer&gt;()) answers every request with a realistic JSON body that belongs to its URL, so /customers/42 is the same customer in every request, run and machine.</Description>
     <PackageTags>$(PackageTags);wiremock;mock;http;api</PackageTags>
-    <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
 
   <ItemGroup>

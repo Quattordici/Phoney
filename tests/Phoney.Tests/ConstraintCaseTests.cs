@@ -1,8 +1,8 @@
 using System.ComponentModel.DataAnnotations;
 using System.Globalization;
 using System.Linq.Expressions;
-using Phoney.Generation;
 using System.Text.RegularExpressions;
+using Phoney.Generation;
 
 namespace Phoney.Tests;
 

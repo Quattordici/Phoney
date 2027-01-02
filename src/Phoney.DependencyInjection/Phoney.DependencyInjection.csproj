@@ -3,12 +3,10 @@
     <TargetFrameworks>$(PhoneyTargetFrameworks)</TargetFrameworks>
     <RootNamespace>Phoney.DependencyInjection</RootNamespace>
     <IsAotCompatible>true</IsAotCompatible>
-    <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <IsPackable>true</IsPackable>
     <PackageId>Phoney.DependencyInjection</PackageId>
     <Description>Phoney fake data in Microsoft.Extensions.DependencyInjection and ASP.NET Core: services.AddPhoney() registers IFaker, a faker factory and configured, reproducible generators.</Description>
     <PackageTags>$(PackageTags);dependency-injection;aspnetcore</PackageTags>
-    <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
 
   <ItemGroup>

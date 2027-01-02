@@ -182,7 +182,10 @@ internal static class ColdPhases
                 || !double.TryParse(numbers[0], NumberStyles.Float, CultureInfo.InvariantCulture, out var ms)
                 || !double.TryParse(numbers[1], NumberStyles.Float, CultureInfo.InvariantCulture, out var jitMs)
                 || !double.TryParse(numbers[2], NumberStyles.Float, CultureInfo.InvariantCulture, out var methods))
+            {
                 return false;
+            }
+
             marks.Add((part[..at], ms, jitMs, methods));
         }
 

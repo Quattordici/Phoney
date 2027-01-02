@@ -24,6 +24,9 @@ public sealed class IgnoreUncoveredMembersCodeFix : CodeFixProvider
 
     private const string EquivalenceKey = "Phoney.IgnoreUncoveredMembers";
 
+    /// <summary>What separates the names in <see cref="MembersProperty"/>.</summary>
+    private static readonly char[] Separators = [','];
+
     /// <inheritdoc />
     public override ImmutableArray<string> FixableDiagnosticIds { get; } = ImmutableArray.Create("PHONEY004");
 
@@ -40,7 +43,7 @@ public sealed class IgnoreUncoveredMembersCodeFix : CodeFixProvider
         if (root is null || CodeFixSupport.InvocationAt(root, context.Span) is not { Expression: MemberAccessExpressionSyntax } strict)
             return;
 
-        var members = joined!.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+        var members = joined!.Split(Separators, StringSplitOptions.RemoveEmptyEntries);
         var title = members.Length == 1 ? $"Ignore '{members[0]}'" : $"Ignore the {members.Length} members without a value";
         context.RegisterCodeFix(
             CodeAction.Create(title, _ => Task.FromResult(context.Document.WithSyntaxRoot(root.ReplaceNode(strict, AddIgnores(strict, members)))), EquivalenceKey),

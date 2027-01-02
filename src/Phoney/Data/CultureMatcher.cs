@@ -75,7 +75,10 @@ internal static class CultureMatcher
             score += 8;
         if (script is null && DefaultScripts.TryGetValue(language, out var defaultScript)
             && string.Equals(locale.Script, defaultScript, StringComparison.OrdinalIgnoreCase))
+        {
             score += 4;
+        }
+
         if (locale.Country is null)
             score += 2;
         if (!IsVariant(locale))

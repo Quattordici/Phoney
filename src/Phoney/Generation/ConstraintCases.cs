@@ -159,7 +159,9 @@ internal static class ConstraintCases
 
         if (c.FileExtensions is { Length: > 0 } extensions
             && Rejected(new FileExtensionsAttribute { Extensions = string.Join(',', extensions) }, c, OtherFileNames) is { } otherFile)
+        {
             cases.Add(new($"a file name without one of the extensions ({string.Join(", ", extensions)})", Replace(otherFile)));
+        }
 
         if (c.AllowedValues is { Length: > 0 } allowed)
         {

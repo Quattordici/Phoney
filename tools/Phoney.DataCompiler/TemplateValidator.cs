@@ -96,7 +96,9 @@ internal sealed partial class TemplateValidator(IReadOnlyList<RawLocale> locales
         var lastDot = expression.LastIndexOf('.');
         if (lastDot > 0 && merged.TryGetValue(expression[..lastDot], out var table) && table.Kind == EntryKind.Records
             && table.Fields.Contains(expression[(lastDot + 1)..]))
+        {
             return;
+        }
 
         Errors.Add($"{code}: '{path}' references '{expression}', which is neither a faker method nor available locale data.");
     }

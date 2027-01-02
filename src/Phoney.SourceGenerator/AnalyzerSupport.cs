@@ -264,7 +264,7 @@ internal sealed record RuleGroup(RuleSelector Selector, IReadOnlyList<RuleCall>?
         method.Name == "Where" && method.Parameters.Length >= 2 && method.Parameters[0].Type is INamedTypeSymbol { Name: "Expression" };
 
     /// <summary>The calls of <c>m =&gt; m.A().B()</c> first to last, or <see langword="null"/> when the lambda is anything else.</summary>
-    private static IReadOnlyList<RuleCall>? ViewRules(IInvocationOperation member)
+    private static List<RuleCall>? ViewRules(IInvocationOperation member)
     {
         var argument = member.Arguments.FirstOrDefault(a => a.Parameter?.Ordinal == 1)?.Value;
         while (argument is IConversionOperation or IDelegateCreationOperation)

@@ -54,7 +54,9 @@ public sealed class TemplateArgs
         var read = Volatile.Read(ref _read);
         (int, string?)[] asked;
         if (read is null)
+        {
             asked = [];
+        }
         else
         {
             lock (read)

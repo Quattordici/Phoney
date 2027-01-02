@@ -4,6 +4,9 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- The .editorconfig style rules at warning level fail the command-line build too, and every project gets the newest SDK analyzer rules. -->
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <AnalysisLevel>latest</AnalysisLevel>
     <Deterministic>true</Deterministic>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
     <IsPackable>false</IsPackable>
@@ -13,6 +16,10 @@
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageProjectUrl>https://github.com/Quattordici/Phoney</PackageProjectUrl>
     <RepositoryUrl>https://github.com/Quattordici/Phoney</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReleaseNotes>https://github.com/Quattordici/Phoney/releases</PackageReleaseNotes>
+    <!-- Every package ships its own README.md (Phoney's is the repository README), so nuget.org shows it. -->
+    <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageTags>fake;faker;phony;fakerjs;test-data;mock;bogus;seed;generator</PackageTags>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>

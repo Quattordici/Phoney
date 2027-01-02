@@ -79,7 +79,9 @@ internal static class LocaleStore
         //    on language/script/country instead (sr-Latn-RS → sr_RS_latin, zh-Hant-TW → zh_TW).
         if (CultureMatcher.TryParse(code, out _, out var script, out _) && script is not null &&
             CultureMatcher.Match(code, locales()) is { } scripted)
+        {
             return Found(scripted, out canonical);
+        }
 
         // 3. Drop trailing segments: sv_SE → sv, de_AT_u_ca → de_AT, sv_dalarna_x → a custom sv_dalarna.
         for (var candidate = normalized; candidate.LastIndexOf('_') is var cut and > 0;)

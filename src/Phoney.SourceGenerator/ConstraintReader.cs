@@ -67,7 +67,9 @@ internal static class ConstraintReader
         {
             var name = attribute.AttributeClass?.ToDisplayString();
             if (name is not null && Supported.Contains(name))
+            {
                 _read.Add(attribute);
+            }
             else if (SupportedBase(attribute.AttributeClass) is { } supported && Constructible(attribute))
             {
                 // Its values come from its constructor, so the generated model constructs it, as reflection does; what it is (a pattern, a format…) is known now.

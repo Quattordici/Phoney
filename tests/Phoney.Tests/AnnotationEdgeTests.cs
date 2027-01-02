@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
-using Phoney.Generation;
 using System.Text.RegularExpressions;
+using Phoney.Generation;
 
 namespace Phoney.Tests;
 
