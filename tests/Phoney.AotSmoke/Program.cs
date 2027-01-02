@@ -107,7 +107,10 @@ if (invalid.Count != 5 || !invalid.All(c => c.Member switch
         "Contact" => !c.Value.Contact.Contains('@'),
         _ => false,
     }))
+{
     throw new InvalidOperationException("invalid cases were not invalid: " + string.Join("; ", invalid));
+}
+
 var edges = Fakes.Ticket.Seed(6).BoundaryCases();
 if (!edges.Where(c => c.Member == "Seats").Select(c => c.Value.Seats).Order().SequenceEqual([1, 8]) || !edges.Where(c => c.Member == "Code").Select(c => c.Value.Code.Length).Order().SequenceEqual([2, 6]))
     throw new InvalidOperationException("boundary cases were wrong: " + string.Join("; ", edges));
@@ -116,7 +119,9 @@ if (!edges.Where(c => c.Member == "Seats").Select(c => c.Value.Seats).Order().Se
 var signups = Fakes.Signup.Seed(5).Generate(20);
 if (signups.Any(s => s.ConfirmPassword != s.Password || s.Tier is not ("Free" or "Pro") || !s.Resume.EndsWith(".pdf", StringComparison.Ordinal)
     || !s.Contact.Contains('@') || s.Sku.Length != 8 || s.Sku[3] != '-'))
+{
     throw new InvalidOperationException("annotations were not honoured: " + string.Join("; ", signups.Select(s => $"{s.ConfirmPassword}/{s.Password} {s.Tier} {s.Resume} {s.Contact} {s.Sku}")));
+}
 
 // Rules for members of nested objects (paths through objects and collections), through generated models, no reflection.
 var oslo2 = Fakes.Person.Seed(7)
@@ -157,7 +162,9 @@ var fed = Fakes.Person.Seed(12).WithFeed(DataFeed.FromCsv("FirstName,Status\nAnn
 var fedFromJson = Fakes.Person.Seed(12).WithFeed(DataFeed.FromJson("[{\"firstName\":\"Cy\",\"status\":\"suspended\"}]")).Generate(2);
 if (!fed.Select(p => p.FirstName).SequenceEqual(["Ann", "Bo, Jr.", "Ann", "Bo, Jr."]) || fed[0].Status != Status.Suspended || fed[1].Status != Status.Active
     || fedFromJson.Any(p => p.FirstName != "Cy" || p.Status != Status.Suspended))
+{
     throw new InvalidOperationException("feeds were not applied");
+}
 
 // Back-references through generated models, no reflection.
 var folders = Fakes.Folder.Seed(11).WithBackReferences().Generate(5);

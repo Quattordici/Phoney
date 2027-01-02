@@ -1,0 +1,29 @@
+#nullable enable
+Microsoft.Extensions.DependencyInjection.PhoneyServiceCollectionExtensions
+Phoney.DependencyInjection.IFakerFactory
+Phoney.DependencyInjection.IFakerFactory.Create(string? locale = null, long? seed = null) -> Phoney.Faker!
+Phoney.DependencyInjection.PhoneyBuilder
+Phoney.DependencyInjection.PhoneyBuilder.AddGenerator<T>(Phoney.ObjectGenerator<T>! generator, System.Func<Phoney.ObjectGenerator<T>!, Phoney.ObjectGenerator<T>!>? configure = null) -> Phoney.DependencyInjection.PhoneyBuilder!
+Phoney.DependencyInjection.PhoneyBuilder.AddGenerator<T>(System.Func<Phoney.ObjectGenerator<T>!, Phoney.ObjectGenerator<T>!>? configure = null) -> Phoney.DependencyInjection.PhoneyBuilder!
+Phoney.DependencyInjection.PhoneyBuilder.Services.get -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+Phoney.DependencyInjection.PhoneyOptions
+Phoney.DependencyInjection.PhoneyOptions.Locale.get -> string?
+Phoney.DependencyInjection.PhoneyOptions.Locale.set -> void
+Phoney.DependencyInjection.PhoneyOptions.MaxCollectionSize.get -> int?
+Phoney.DependencyInjection.PhoneyOptions.MaxCollectionSize.set -> void
+Phoney.DependencyInjection.PhoneyOptions.MaxDepth.get -> int?
+Phoney.DependencyInjection.PhoneyOptions.MaxDepth.set -> void
+Phoney.DependencyInjection.PhoneyOptions.MinCollectionSize.get -> int?
+Phoney.DependencyInjection.PhoneyOptions.MinCollectionSize.set -> void
+Phoney.DependencyInjection.PhoneyOptions.NullProbability.get -> double?
+Phoney.DependencyInjection.PhoneyOptions.NullProbability.set -> void
+Phoney.DependencyInjection.PhoneyOptions.PhoneyOptions() -> void
+Phoney.DependencyInjection.PhoneyOptions.ReferenceDate.get -> System.DateTimeOffset?
+Phoney.DependencyInjection.PhoneyOptions.ReferenceDate.set -> void
+Phoney.DependencyInjection.PhoneyOptions.Seed.get -> long?
+Phoney.DependencyInjection.PhoneyOptions.Seed.set -> void
+Phoney.DependencyInjection.PhoneyOptions.Strict.get -> bool
+Phoney.DependencyInjection.PhoneyOptions.Strict.set -> void
+Phoney.DependencyInjection.PhoneyOptions.TimeProvider.get -> System.TimeProvider?
+Phoney.DependencyInjection.PhoneyOptions.TimeProvider.set -> void
+static Microsoft.Extensions.DependencyInjection.PhoneyServiceCollectionExtensions.AddPhoney(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<Phoney.DependencyInjection.PhoneyOptions!>? configure = null) -> Phoney.DependencyInjection.PhoneyBuilder!

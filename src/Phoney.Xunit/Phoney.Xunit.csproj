@@ -2,7 +2,6 @@
   <PropertyGroup>
     <TargetFrameworks>$(PhoneyTargetFrameworks)</TargetFrameworks>
     <RootNamespace>Phoney.Xunit</RootNamespace>
-    <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <!-- Not IsAotCompatible ([FakeData] reads test parameters with reflection by design), but the analyzers still flag reflection that is added unannounced. -->
     <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
     <EnableAotAnalyzer>true</EnableAotAnalyzer>
@@ -10,7 +9,6 @@
     <PackageId>Phoney.Xunit</PackageId>
     <Description>Phoney fake data for xUnit.net v3 tests: [FakeData] fills test method parameters, constructor parameters and properties with realistic, reproducible values that agree with each other; [FakeCheck] runs a test as a property check that shrinks failing rows.</Description>
     <PackageTags>$(PackageTags);xunit;autodata;testing</PackageTags>
-    <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
 
   <ItemGroup>

@@ -68,9 +68,12 @@
     <PackageVersion Include="NBuilder" Version="6.1.0" />
     <PackageVersion Include="Microsoft.CodeAnalysis.Analyzers" Version="5.13.0" />
     <PackageVersion Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" Version="5.6.0" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" Version="5.6.0" />
+    <PackageVersion Include="MinVer" Version="8.0.0" />
     <!-- Add-on packages depend on the lowest version that supports every target, so apps can use any newer one. -->
     <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="$(DependencyInjectionFloor)" />
-    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="$(DependencyInjectionTestVersion)" />
+    <!-- Microsoft.Extensions.DependencyInjection, which only tests use, has no PackageVersion: its test projects name $(DependencyInjectionTestVersion) with VersionOverride,
+         because a central version would be written into the lock files of the packages that depend on it transitively (EF Core) and go stale with every test update. -->
     <PackageVersion Include="Microsoft.Extensions.TimeProvider.Testing" Version="11.1.0" />
     <PackageVersion Include="NodaTime" Version="$(NodaTimeFloor)" />
     <!-- Phoney.WireMock depends on the builder interfaces only; the tests run the server of the same release. -->

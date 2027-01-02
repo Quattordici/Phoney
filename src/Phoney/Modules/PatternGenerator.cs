@@ -558,7 +558,10 @@ internal sealed class PatternGenerator
         {
             if (_pos + digits > _pattern.Length ||
                 !int.TryParse(_pattern.AsSpan(_pos, digits), NumberStyles.HexNumber, CultureInfo.InvariantCulture, out var value))
+            {
                 throw Error("invalid hexadecimal escape");
+            }
+
             _pos += digits;
             return value;
         }

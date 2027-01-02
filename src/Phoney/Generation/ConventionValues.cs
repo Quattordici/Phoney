@@ -647,7 +647,10 @@ public static class ConventionValues
         if (c.RangeMin is not { } a || c.RangeMax is not { } b
             || !double.TryParse(a, NumberStyles.Float, CultureInfo.InvariantCulture, out var min)
             || !double.TryParse(b, NumberStyles.Float, CultureInfo.InvariantCulture, out var max))
+        {
             return false;
+        }
+
         range = new NumericRange(min, max, c);
         return true;
     }

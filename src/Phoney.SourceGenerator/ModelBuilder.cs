@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Collections.Immutable;
 using System.Globalization;
 using System.Linq;
 using System.Threading;
@@ -186,7 +187,7 @@ internal sealed class ModelBuilder
             return Skip(type, "it has no public constructor");
 
         var members = new List<MemberModel>();
-        foreach (var parameter in constructor?.Parameters ?? ImmutableEmpty())
+        foreach (var parameter in constructor?.Parameters ?? ImmutableArray<IParameterSymbol>.Empty)
             members.Add(ParameterMember(type, parameter, writable, members.Count));
 
         foreach (var member in writable)
@@ -286,9 +287,6 @@ internal sealed class ModelBuilder
         filled.FillTypeArguments = string.Join(", ", ((INamedTypeSymbol)memberType).TypeArguments.Select(Fq));
         return filled;
     }
-
-    /// <summary>No constructor parameters.</summary>
-    private static IEnumerable<IParameterSymbol> ImmutableEmpty() => Array.Empty<IParameterSymbol>();
 
     /// <summary>Reports PHONEY002 for a type that cannot be generated.</summary>
     private TypeModel? Skip(INamedTypeSymbol type, string reason)
@@ -704,7 +702,7 @@ internal sealed class ModelBuilder
     /// The attributes of <paramref name="member"/> with those it inherits from the properties it overrides, as <c>Attribute.GetCustomAttributes(member, inherit: true)</c>
     /// returns them to the reflection model and the validator: an inherited attribute is added unless its usage says <c>Inherited = false</c>, or it allows one use only and the override has its own.
     /// </summary>
-    private static IEnumerable<AttributeData> AttributesOf(ISymbol member)
+    private static List<AttributeData> AttributesOf(ISymbol member)
     {
         var attributes = member.GetAttributes().ToList();
         for (var overridden = (member as IPropertySymbol)?.OverriddenProperty; overridden is not null; overridden = overridden.OverriddenProperty)

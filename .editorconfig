@@ -70,8 +70,8 @@ dotnet_style_parentheses_in_other_operators = never_if_unnecessary:silent
 # Namespaces: file-scoped
 csharp_style_namespace_declarations = file_scoped:warning
 
-# Braces: always
-csharp_prefer_braces = true:warning
+# Braces: always around a body that spans lines; a one-line guard clause may go without (the style of the whole codebase)
+csharp_prefer_braces = when_multiline:warning
 
 # var usage
 csharp_style_var_for_built_in_types = true:suggestion
@@ -257,6 +257,11 @@ dotnet_diagnostic.CA1309.severity = warning
 dotnet_diagnostic.CA1310.severity = warning
 dotnet_diagnostic.CA1311.severity = warning
 
+# Public API tracking (PublicApiAnalyzers): RS0016/RS0017 keep PublicAPI.*.txt in step with the code. The two overload-design rules are off because the
+# shipped API already has overloads with optional parameters (Date.Past, Number.Int…), and changing them would break callers.
+dotnet_diagnostic.RS0026.severity = none
+dotnet_diagnostic.RS0027.severity = none
+
 # ---------------------------------------------------------------------------
 # Tests: relax a few rules
 # ---------------------------------------------------------------------------
@@ -265,3 +270,7 @@ dotnet_diagnostic.CA1311.severity = warning
 dotnet_diagnostic.CA1707.severity = none
 # Tests use the reflection model on purpose (parity with generated models, reflection-only features), so suggesting [FakeFor<T>] is noise
 dotnet_diagnostic.PHONEY012.severity = none
+
+# Documentation examples put some usings inside the namespace on purpose, so the shop model of the docs wins over the test models.
+[tests/**/Docs/**.cs]
+dotnet_diagnostic.IDE0065.severity = none

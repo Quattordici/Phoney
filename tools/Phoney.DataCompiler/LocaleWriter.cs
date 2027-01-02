@@ -116,8 +116,10 @@ internal static class LocaleWriter
             w.Write7BitEncodedInt(strings.Intern(f));
         w.Write7BitEncodedInt(leaf.Rows.Count);
         foreach (var row in leaf.Rows)
+        {
             foreach (var value in row)
                 w.Write7BitEncodedInt(value is null ? 0 : strings.Intern(value) + 1);
+        }
     }
 
     /// <summary>The deduplicated string table, in the order the entries first use each string.</summary>

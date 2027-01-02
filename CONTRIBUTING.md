@@ -22,6 +22,14 @@ Phoney targets every .NET LTS release Microsoft supports plus every stable relea
 newest locally and every supported target in CI, where `Phoney.EntityFrameworkCore` is tested against the EF Core release of each. The CI also runs a Native AOT smoke test (`tests/Phoney.AotSmoke`) where trim and AOT warnings
 fail the build, so avoid reflection-based patterns in library code.
 
+A few things the build checks for you:
+
+- **Code style.** `.editorconfig` holds the C# style and analyzer severities, and the build enforces the rules set to `warning`, so fix them rather than adding `#pragma` lines.
+- **Lock files.** Every project outside `tests/` has a committed `packages.lock.json`. When you add or update a package in `Directory.Packages.props`, run `dotnet restore` and commit the lock files it changes; CI restores in locked mode and fails on a stale one.
+- **Public API.** Each package lists its public API in `PublicAPI.Shipped.txt` (released) and `PublicAPI.Unshipped.txt` (since the last release). A new public member needs a line in `PublicAPI.Unshipped.txt`: the build error RS0016 says which, and the IDE's fix adds it.
+- **Versions** come from git tags (MinVer): a `v1.2.3` tag builds 1.2.3, any other commit a pre-release after the last tag. Don't set `Version` in a project or on the command line.
+- **Breaking changes.** `dotnet pack` compares each package with its last stable release (`PackageValidationBaselineVersion` in `src/Directory.Build.props`) and fails on a removed type, member or target framework.
+
 ## Locale data
 
 Locale data under `data/`, `src/Phoney/Resources` and `src/Phoney/Data/Generated` is generated from a

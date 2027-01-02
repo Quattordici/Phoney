@@ -1,10 +1,56 @@
 <Project>
   <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
 
+  <!-- Public members need XML docs: missing ones are build errors, and the docs ship with the packages. -->
+  <PropertyGroup>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
   <!-- Library code only: generated values must be reproducible for a seed (see BannedSymbols.txt). -->
   <ItemGroup>
     <PackageReference Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" PrivateAssets="all" />
     <AdditionalFiles Include="$(MSBuildThisFileDirectory)BannedSymbols.txt" Link="BannedSymbols.txt" />
+  </ItemGroup>
+
+  <!--
+    Versions come from git tags (MinVer): a commit tagged v1.2.3 builds 1.2.3, later commits 1.2.4-alpha.0.<height>. A clone without history or tags
+    builds 0.0.0-alpha.0, so the release pack checks out the whole history (ci.yml). Never pass -p:Version; it would override the tag.
+  -->
+  <PropertyGroup>
+    <MinVerTagPrefix>v</MinVerTagPrefix>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="MinVer" PrivateAssets="all" />
+  </ItemGroup>
+  <!--
+    MinVer's default assembly version is {major}.0.0.0. Phoney's releases have always carried the full version (1.8.2.0), and .NET refuses to load an
+    assembly older than the one an app was compiled against, so a lower one would break apps built on an earlier release. Analyzer hosts also tell
+    analyzer releases apart by it.
+  -->
+  <Target Name="UseFullAssemblyVersion" AfterTargets="MinVer">
+    <PropertyGroup>
+      <AssemblyVersion>$(MinVerMajor).$(MinVerMinor).$(MinVerPatch).0</AssemblyVersion>
+    </PropertyGroup>
+  </Target>
+
+  <!--
+    A pack compares each package with its last stable release on nuget.org and fails on a breaking change (a removed type or member, a dropped target
+    framework) that the version number doesn't announce. Raise the baseline to each new stable release once it is published.
+  -->
+  <PropertyGroup>
+    <EnablePackageValidation>true</EnablePackageValidation>
+    <PackageValidationBaselineVersion>1.8.2</PackageValidationBaselineVersion>
+  </PropertyGroup>
+
+  <!--
+    The public API of every package is listed in PublicAPI.Shipped.txt (released) and PublicAPI.Unshipped.txt (added since), next to the project: a public
+    member that is missing there, or listed but gone, fails the build (RS0016/RS0017), so an accidental change of the surface can't slip through.
+    Items are evaluated after all properties, so IsPackable here already sees the value set in the project file.
+  -->
+  <ItemGroup Condition="'$(IsPackable)' == 'true'">
+    <PackageReference Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" PrivateAssets="all" />
+    <AdditionalFiles Include="PublicAPI.Shipped.txt" />
+    <AdditionalFiles Include="PublicAPI.Unshipped.txt" />
   </ItemGroup>
 
   <!-- Development-only analyzers (not shipped): enumeration of unordered collections must not decide generated values. -->

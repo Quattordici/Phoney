@@ -254,25 +254,26 @@ jobs:
           git fetch --no-tags origin main
           git merge-base --is-ancestor "$GITHUB_SHA" origin/main \
             || { echo "::error::Tag $GITHUB_REF_NAME is not on main; refusing to pack a release."; exit 1; }
-      - name: Pack (version from tag, or a CI pre-release)
+      # MinVer (src/Directory.Build.props) reads the version from the nearest v* tag, so this job checks out the whole history; a tag builds its own
+      # version, any other commit a pre-release after the last tag (1.8.3-alpha.0.5).
+      - name: Pack
         shell: bash
         run: |
-          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then VERSION="${GITHUB_REF#refs/tags/v}"; else VERSION="0.1.0-ci.${GITHUB_RUN_NUMBER}"; fi
           # Phoney also carries a ReadyToRun copy per common runtime (Phoney.csproj, PackReadyToRun), so the first call of a process skips most JIT work.
-          dotnet pack src/Phoney -c Release -o artifacts/packages -p:Version="$VERSION" -p:PackReadyToRun=true
+          dotnet pack src/Phoney -c Release -o artifacts/packages -p:PackReadyToRun=true
+          package=$(ls artifacts/packages/Phoney.[0-9]*.nupkg)
+          version=${package#artifacts/packages/Phoney.}; version=${version%.nupkg}
+          if [[ "$GITHUB_REF" == refs/tags/v* && "$version" != "${GITHUB_REF_NAME#v}" ]]; then
+            echo "::error::Tag $GITHUB_REF_NAME built version $version; MinVer must read the version from the tag."; exit 1
+          fi
           targets=$(dotnet msbuild src/Phoney -getProperty:TargetFrameworks | tr ';' ' ')
           for rid in win-x64 linux-x64 linux-arm64 osx-arm64; do for tfm in $targets; do
-            unzip -l "artifacts/packages/Phoney.$VERSION.nupkg" | grep -q "runtimes/$rid/lib/$tfm/Phoney.dll" \
+            unzip -l "$package" | grep -q "runtimes/$rid/lib/$tfm/Phoney.dll" \
               || { echo "::error::The Phoney package has no ReadyToRun assembly for $rid/$tfm."; exit 1; }
           done; done
-          dotnet pack src/Phoney.TUnit -c Release -o artifacts/packages -p:Version="$VERSION"
-          dotnet pack src/Phoney.Xunit -c Release -o artifacts/packages -p:Version="$VERSION"
-          dotnet pack src/Phoney.NUnit -c Release -o artifacts/packages -p:Version="$VERSION"
-          dotnet pack src/Phoney.MSTest -c Release -o artifacts/packages -p:Version="$VERSION"
-          dotnet pack src/Phoney.DependencyInjection -c Release -o artifacts/packages -p:Version="$VERSION"
-          dotnet pack src/Phoney.EntityFrameworkCore -c Release -o artifacts/packages -p:Version="$VERSION"
-          dotnet pack src/Phoney.NodaTime -c Release -o artifacts/packages -p:Version="$VERSION"
-          dotnet pack src/Phoney.WireMock -c Release -o artifacts/packages -p:Version="$VERSION"
+          for project in TUnit Xunit NUnit MSTest DependencyInjection EntityFrameworkCore NodaTime WireMock; do
+            dotnet pack "src/Phoney.$project" -c Release -o artifacts/packages
+          done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: packages

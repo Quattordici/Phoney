@@ -204,7 +204,9 @@ internal abstract class LifecycleDefinition
             if (member.Length > name.Length && member.StartsWith(name, StringComparison.OrdinalIgnoreCase)
                 && member.AsSpan(name.Length) is var suffix
                 && (suffix.Equals("At", StringComparison.OrdinalIgnoreCase) || suffix.Equals("On", StringComparison.OrdinalIgnoreCase) || suffix.Equals("Date", StringComparison.OrdinalIgnoreCase)))
+            {
                 return s;
+            }
         }
 
         return -1;

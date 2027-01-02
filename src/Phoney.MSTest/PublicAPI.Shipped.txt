@@ -1,0 +1,40 @@
+#nullable enable
+override Phoney.MSTest.FakeCheckAttribute.ExecuteAsync(Microsoft.VisualStudio.TestTools.UnitTesting.ITestMethod! testMethod) -> System.Threading.Tasks.Task<Microsoft.VisualStudio.TestTools.UnitTesting.TestResult![]!>!
+override Phoney.MSTest.FakeSeedAttribute.ExecuteAsync(Microsoft.VisualStudio.TestTools.UnitTesting.ITestMethod! testMethod) -> System.Threading.Tasks.Task<Microsoft.VisualStudio.TestTools.UnitTesting.TestResult![]!>!
+override Phoney.MSTest.FakeSeedClassAttribute.GetTestMethodAttribute(Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute! testMethodAttribute) -> Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute?
+Phoney.MSTest.FakeCheckAttribute
+Phoney.MSTest.FakeCheckAttribute.Count.get -> int
+Phoney.MSTest.FakeCheckAttribute.Count.set -> void
+Phoney.MSTest.FakeCheckAttribute.FakeCheckAttribute(string! callerFilePath = "", int callerLineNumber = -1) -> void
+Phoney.MSTest.FakeCheckAttribute.Locale.get -> string?
+Phoney.MSTest.FakeCheckAttribute.Locale.set -> void
+Phoney.MSTest.FakeCheckAttribute.MaxShrinks.get -> int
+Phoney.MSTest.FakeCheckAttribute.MaxShrinks.set -> void
+Phoney.MSTest.FakeCheckAttribute.NullProbability.get -> double
+Phoney.MSTest.FakeCheckAttribute.NullProbability.set -> void
+Phoney.MSTest.FakeCheckAttribute.ReferenceDate.get -> string?
+Phoney.MSTest.FakeCheckAttribute.ReferenceDate.set -> void
+Phoney.MSTest.FakeCheckAttribute.Seed.get -> long
+Phoney.MSTest.FakeCheckAttribute.Seed.set -> void
+Phoney.MSTest.FakeDataAttribute
+Phoney.MSTest.FakeDataAttribute.Count.get -> int
+Phoney.MSTest.FakeDataAttribute.Count.set -> void
+Phoney.MSTest.FakeDataAttribute.FakeDataAttribute() -> void
+Phoney.MSTest.FakeDataAttribute.GetData(System.Reflection.MethodInfo! methodInfo) -> System.Collections.Generic.IEnumerable<object?[]!>!
+Phoney.MSTest.FakeDataAttribute.GetDisplayName(System.Reflection.MethodInfo! methodInfo, object?[]? data) -> string?
+Phoney.MSTest.FakeDataAttribute.Locale.get -> string?
+Phoney.MSTest.FakeDataAttribute.Locale.set -> void
+Phoney.MSTest.FakeDataAttribute.NullProbability.get -> double
+Phoney.MSTest.FakeDataAttribute.NullProbability.set -> void
+Phoney.MSTest.FakeDataAttribute.ReferenceDate.get -> string?
+Phoney.MSTest.FakeDataAttribute.ReferenceDate.set -> void
+Phoney.MSTest.FakeDataAttribute.Seed.get -> long
+Phoney.MSTest.FakeDataAttribute.Seed.set -> void
+Phoney.MSTest.FakeSeedAttribute
+Phoney.MSTest.FakeSeedAttribute.FakeSeedAttribute(long seed, string! callerFilePath = "", int callerLineNumber = -1) -> void
+Phoney.MSTest.FakeSeedAttribute.FakeSeedAttribute(string! callerFilePath = "", int callerLineNumber = -1) -> void
+Phoney.MSTest.FakeSeedAttribute.Seed.get -> long?
+Phoney.MSTest.FakeSeedClassAttribute
+Phoney.MSTest.FakeSeedClassAttribute.FakeSeedClassAttribute() -> void
+Phoney.MSTest.FakeSeedClassAttribute.FakeSeedClassAttribute(long seed) -> void
+Phoney.MSTest.FakeSeedClassAttribute.Seed.get -> long?
